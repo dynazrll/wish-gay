@@ -110,10 +110,10 @@ export function HeroAbout({
 
         {/* Iconic 3-column composition matching ekawahyu-portofolio.vercel.app */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          {/* Left Column: Hi, I'm + Large Name + Blue CTA */}
+          {/* Left Column: hi, im + Large Name + Blue CTA */}
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-4">
             <span className="font-display text-4xl font-bold tracking-tight text-blue-500 sm:text-5xl lg:text-[54px]">
-              Hi, I&apos;m
+              hi, im
             </span>
             <h1 className="mt-1 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white [text-wrap:balance] sm:text-5xl lg:text-[58px]">
               {profile.name}

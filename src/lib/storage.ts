@@ -6,7 +6,7 @@ import type { PortfolioContent } from '../types/portfolio.js';
 
 export const DEFAULT_PORTFOLIO_CONTENT: PortfolioContent = {
   profile: {
-    name: 'Muhd Darwisy Amsyar',
+    name: 'wish gay',
     role: 'Web Developer',
     school: 'Diploma Komputeran, Semester 2 (current), Kolej Vokasional Sungai Petani 1',
     bio: 'I love exploring new technology.',

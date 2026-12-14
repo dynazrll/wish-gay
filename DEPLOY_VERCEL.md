@@ -18,7 +18,7 @@ Follow these steps to publish your portfolio with Neon Postgres and Vercel Blob:
 1. Sign in to [Vercel](https://vercel.com) with your GitHub account.
 2. Click **Add New... -> Project**.
 3. Select your `darwisy-portfolio` repository and click **Import**.
-4. Leave the build settings at their defaults (`npm run build` / `dist`, already configured in `vercel.json`) and click **Deploy**.
+4. Leave the build settings at their defaults (`npm run build` / `dist`) and click **Deploy**. The project is configured as a Vite frontend plus a serverless Express API (`api/index.ts`), so Vercel serves the built site from `dist` and routes `/api/*` to the function. Do not change the Framework Preset to "Express" — that would deploy the app as a backend-only function.
 
 ## 3. Add Neon Postgres & Vercel Blob (Storage Tab)
 1. Open your newly deployed project in the Vercel dashboard and go to the **Storage** tab.
@@ -41,6 +41,7 @@ Follow these steps to publish your portfolio with Neon Postgres and Vercel Blob:
      node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
      ```
 3. Confirm that `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` are also listed.
+4. Note: Vercel Functions accept request bodies up to 4.5 MB, so image uploads in this project are limited to 4 MB. Upload larger images through the Vercel Blob client upload flow if you need bigger files.
 
 ## 5. Redeploy & Sign In
 1. Go to the **Deployments** tab, open the menu (`...`) on the latest deployment, and click **Redeploy**.

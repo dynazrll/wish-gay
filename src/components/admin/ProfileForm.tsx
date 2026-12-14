@@ -150,7 +150,7 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
               Remove
             </button>
           )}
-          <p className="w-full text-xs text-zinc-500">PNG, JPG, WebP, or GIF up to 5MB.</p>
+          <p className="w-full text-xs text-zinc-500">PNG, JPG, WebP, or GIF up to 4MB.</p>
         </div>
       </div>
 
@@ -190,7 +190,7 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
             </button>
           )}
           <p className="w-full text-xs text-zinc-500">
-            Landscape image recommended (e.g. 1920x1080). PNG, JPG, WebP, or GIF up to 5MB.
+            Landscape image recommended (e.g. 1920x1080). PNG, JPG, WebP, or GIF up to 4MB.
           </p>
         </div>
       </div>

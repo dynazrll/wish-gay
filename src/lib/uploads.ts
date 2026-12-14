@@ -4,7 +4,9 @@ import path from 'node:path';
 import { put } from '@vercel/blob';
 import { detectImageExtension } from './validation.js';
 
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5MB
+// Vercel Functions cap request bodies at 4.5 MB, so keep uploads under that
+// limit (multipart form-data adds a small amount of overhead).
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4MB
 export const LOCAL_UPLOADS_DIR = path.resolve(process.cwd(), 'public', 'uploads');
 
 export function getUploadMode(): 'vercel-blob' | 'local-uploads' {
@@ -19,7 +21,7 @@ export async function saveUploadedImage(
     throw new Error('Uploaded file is empty.');
   }
   if (buffer.length > MAX_UPLOAD_BYTES) {
-    throw new Error('Image must be 5MB or smaller.');
+    throw new Error('Image must be 4MB or smaller.');
   }
 
   const detected = detectImageExtension(buffer);

@@ -91,6 +91,19 @@ export function createApp(): express.Express {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
 
+  if (process.env.NODE_ENV === 'production') {
+    if (!process.env.SESSION_SECRET?.trim()) {
+      console.warn(
+        'SESSION_SECRET is not set. Admin sessions will be signed with a random per-instance secret and users may be logged out on cold starts. Set SESSION_SECRET in your environment variables.'
+      );
+    }
+    if (getStorageMode() === 'local-json') {
+      console.warn(
+        'No DATABASE_URL or BLOB_READ_WRITE_TOKEN is configured. Content changes cannot be saved on a read-only serverless filesystem. Connect Neon Postgres or Vercel Blob in your project storage settings.'
+      );
+    }
+  }
+
   // Serve locally uploaded files safely (local dev fallback)
   app.use(
     '/uploads',
@@ -489,7 +502,7 @@ export function createApp(): express.Express {
         if (err) {
           const message =
             err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE'
-              ? 'Image exceeds the 5MB size limit.'
+              ? 'Image exceeds the 4MB size limit.'
               : 'Invalid file upload.';
           res.status(400).json({ error: message });
           return;

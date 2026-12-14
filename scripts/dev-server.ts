@@ -1,13 +1,23 @@
+/**
+ * Local development / self-hosted production server.
+ *
+ * Vercel does not use this file: on Vercel the API is served by the
+ * serverless function in `api/index.ts` and the frontend is served from
+ * `dist/` by the CDN. Keeping the Express entry point out of the project
+ * root also stops Vercel from auto-detecting this project as a backend-only
+ * Express app.
+ */
 import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
-import { createApp } from './src/server/app.js';
+import { createApp } from '../src/server/app.js';
 
 async function startServer() {
   const app = createApp();
   const port = Number(process.env.PORT) || 3000;
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd =
+    process.env.NODE_ENV === 'production' || process.argv.includes('--production');
 
   if (!isProd) {
     const vite = await createViteServer({

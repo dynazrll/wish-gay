@@ -64,10 +64,7 @@ export function AdminPage({
   if (authError) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-cream px-6 text-center text-sage-900">
-        <span aria-hidden="true" className="text-3xl">
-          ✿
-        </span>
-        <p className="mt-2 text-sm font-semibold text-red-700">{authError}</p>
+        <p className="text-sm font-semibold text-red-700">{authError}</p>
         <div className="mt-4 flex gap-3">
           <button
             type="button"
@@ -90,10 +87,7 @@ export function AdminPage({
 
   if (!authStatus) {
     return (
-      <div className="flex min-h-screen items-center justify-center gap-2 bg-cream text-sm font-semibold text-sage-600">
-        <span aria-hidden="true" className="animate-wiggle text-xl">
-          ✿
-        </span>
+      <div className="flex min-h-screen items-center justify-center bg-cream text-sm font-semibold text-sage-600">
         Checking session...
       </div>
     );
@@ -127,9 +121,6 @@ export function AdminPage({
             </span>
             <h1 className="font-display text-base font-bold text-sage-800 whitespace-nowrap">
               Admin Panel
-              <span aria-hidden="true" className="ml-1.5 text-sage-400">
-                ✿
-              </span>
             </h1>
           </div>
 

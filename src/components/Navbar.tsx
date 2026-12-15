@@ -66,11 +66,6 @@ export function Navbar() {
                     : 'text-cream/85 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white'
               }`}
             >
-              {isActive && (
-                <span aria-hidden="true" className="mr-1 text-[10px] leading-none">
-                  ✿
-                </span>
-              )}
               {item.label}
             </a>
           );

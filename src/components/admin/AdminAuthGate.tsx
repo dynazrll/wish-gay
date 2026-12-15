@@ -2,7 +2,7 @@ import { ArrowLeft, Lock } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { loginAdmin, setupAdminPassword } from '../../lib/api';
 import type { AuthStatus } from '../../types/portfolio';
-import { TopographicBg } from '../TopographicBg';
+import { GinghamBg } from '../GinghamBg';
 
 interface AdminAuthGateProps {
   authStatus: AuthStatus;
@@ -61,14 +61,14 @@ export function AdminAuthGate({
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-cream px-6 py-12 text-sage-900">
-      <TopographicBg tone="light" />
+      <GinghamBg tone="light" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -left-16 h-72 w-72 rounded-full bg-sage-200/50 blur-3xl"
+        className="pointer-events-none absolute -top-16 -left-16 h-64 w-72 rotate-12 rounded-[3.5rem] bg-sage-200/55 blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -bottom-16 h-80 w-80 rounded-full bg-blush-100/70 blur-3xl"
+        className="pointer-events-none absolute -right-20 -bottom-16 h-72 w-80 -rotate-12 rounded-[4rem] bg-blush-100/75 blur-2xl"
       />
 
       <div className="relative z-10 w-full max-w-md">
@@ -88,9 +88,6 @@ export function AdminAuthGate({
 
           <h1 className="mt-5 font-display text-2xl font-bold tracking-tight text-sage-800">
             {isSetup ? 'Set Up Admin Password' : 'Admin Sign In'}
-            <span aria-hidden="true" className="ml-1.5 text-sage-400">
-              ✿
-            </span>
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-sage-600">
             {isSetup

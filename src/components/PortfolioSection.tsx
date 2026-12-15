@@ -10,7 +10,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Certificate, Project, TechItem } from '../types/portfolio';
 import type { PortfolioTab } from './HeroAbout';
-import { TopographicBg } from './TopographicBg';
+import { GinghamBg } from './GinghamBg';
 
 interface PortfolioSectionProps {
   activeTab: PortfolioTab;
@@ -169,20 +169,17 @@ export function PortfolioSection({
         className="relative h-[135vh] w-full overflow-x-clip bg-[#dce7d3] md:h-[155vh]"
       >
         <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#dce7d3]">
-          <TopographicBg tone="light" />
+          <GinghamBg tone="light" />
 
           <div
             ref={bannerRef}
             className="relative z-10 select-none px-6 text-center will-change-transform"
           >
             <p className="mb-2 font-hand text-3xl font-semibold text-sage-600">
-              scroll for my work ♡
+              scroll for my work
             </p>
             <span className="block font-display text-[clamp(2.75rem,9.5vw,8.5rem)] leading-none font-bold tracking-tight text-sage-700">
               portfolio
-              <span aria-hidden="true" className="ml-3 inline-block animate-wiggle text-sage-500">
-                ✿
-              </span>
             </span>
           </div>
 
@@ -200,22 +197,22 @@ export function PortfolioSection({
         id="Portfolio-content"
         className="relative overflow-hidden bg-cream pt-24 pb-24 text-sage-900 lg:pt-28 lg:pb-28"
       >
-        <TopographicBg tone="light" />
+        <GinghamBg tone="light" />
 
-        {/* Soft pastel blobs */}
+        {/* Soft pastel shapes */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-20 -left-24 h-72 w-72 rounded-full bg-sage-200/45 blur-3xl"
+          className="pointer-events-none absolute top-20 -left-24 h-64 w-72 -rotate-12 rounded-[4rem] bg-sage-200/50 blur-2xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-16 h-80 w-80 rounded-full bg-blush-100/60 blur-3xl"
+          className="pointer-events-none absolute right-0 bottom-16 h-72 w-80 rotate-12 rounded-[3.5rem] bg-blush-100/65 blur-2xl"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-6">
           <div className="text-center">
             <p className="font-hand text-2xl font-semibold text-sage-500">
-              my little collection ♡
+              my little collection
             </p>
             <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl">
               Portfolio
@@ -279,10 +276,7 @@ export function PortfolioSection({
             <div role="tabpanel" aria-label="Projects" className="mt-14">
               {projects.length === 0 ? (
                 <div className="mx-auto max-w-xl rounded-[2rem] border-2 border-dashed border-sage-200 bg-white/85 px-8 py-14 text-center shadow-cute">
-                  <span aria-hidden="true" className="text-3xl">
-                    ✿
-                  </span>
-                  <p className="mt-2 font-display text-lg font-bold text-sage-800">
+                  <p className="font-display text-lg font-bold text-sage-800">
                     Projects coming soon
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-sage-600">
@@ -377,10 +371,7 @@ export function PortfolioSection({
             <div role="tabpanel" aria-label="Certificates" className="mt-14">
               {certificates.length === 0 ? (
                 <div className="mx-auto max-w-xl rounded-[2rem] border-2 border-dashed border-sage-200 bg-white/85 px-8 py-14 text-center shadow-cute">
-                  <span aria-hidden="true" className="text-3xl">
-                    ✿
-                  </span>
-                  <p className="mt-2 font-display text-lg font-bold text-sage-800">
+                  <p className="font-display text-lg font-bold text-sage-800">
                     Certificates coming soon
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-sage-600">

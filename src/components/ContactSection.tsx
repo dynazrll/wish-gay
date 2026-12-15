@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { getActiveContacts, type ContactPlatform } from '../lib/validation';
 import type { ContactLinks } from '../types/portfolio';
-import { TopographicBg } from './TopographicBg';
+import { GinghamBg } from './GinghamBg';
 
 interface ContactSectionProps {
   contacts: ContactLinks;
@@ -37,21 +37,18 @@ export function ContactSection({ contacts }: ContactSectionProps) {
       id="Contact"
       className="relative overflow-hidden bg-cream pt-10 pb-24 text-sage-900 lg:pt-16 lg:pb-28"
     >
-      <TopographicBg tone="light" />
+      <GinghamBg tone="light" />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-sage-200/45 blur-3xl"
+        className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-72 rotate-12 rounded-[3.5rem] bg-sage-200/50 blur-2xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-hand text-2xl font-semibold text-sage-500">let&apos;s be friends ♡</p>
+          <p className="font-hand text-2xl font-semibold text-sage-500">let&apos;s be friends</p>
           <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl">
             Contact Me
-            <span aria-hidden="true" className="ml-2 inline-block animate-float text-sage-400">
-              ✉
-            </span>
           </h2>
           <p className="mt-3 text-base font-medium text-sage-600 [text-wrap:balance]">
             Reach out for web development collaborations, projects, or a quick conversation.
@@ -60,10 +57,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
 
         {activeContacts.length === 0 ? (
           <div className="mx-auto mt-12 max-w-xl rounded-[2rem] border-2 border-dashed border-sage-200 bg-white/85 px-8 py-12 text-center shadow-cute">
-            <span aria-hidden="true" className="text-3xl">
-              ✿
-            </span>
-            <p className="mt-2 font-display text-lg font-bold text-sage-800">
+            <p className="font-display text-lg font-bold text-sage-800">
               Contact links coming soon
             </p>
             <p className="mt-2 text-sm text-sage-600">
@@ -72,12 +66,6 @@ export function ContactSection({ contacts }: ContactSectionProps) {
           </div>
         ) : (
           <div className="relative mx-auto mt-12 max-w-xl rounded-[2rem] border-2 border-sage-100 bg-white/90 p-7 shadow-cute-lg sm:p-9">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 right-10 hidden font-hand text-2xl font-semibold text-blush-300 sm:block"
-            >
-              ♡
-            </span>
             <h3 className="font-display text-lg font-bold text-sage-800">Find Me</h3>
             <ul className="mt-4 divide-y-2 divide-dashed divide-sage-100">
               {activeContacts.map((item) => {

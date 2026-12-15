@@ -9,13 +9,10 @@ export function Footer({ ownerName, onNavigateAdmin }: FooterProps) {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
         <p>
           &copy; {new Date().getFullYear()} {ownerName}
-          <span aria-hidden="true" className="ml-1.5 text-blush-300">
-            ♡
-          </span>
         </p>
         <div className="flex items-center gap-6">
           <a href="#Home" className="transition-colors hover:text-sage-800">
-            Back to top ↑
+            Back to top
           </a>
           <button
             type="button"

@@ -123,17 +123,9 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
           ref={textRef}
           className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center will-change-transform"
         >
-          <p className="mb-3 font-hand text-3xl font-semibold text-sage-100 drop-shadow-[0_6px_18px_rgba(28,36,26,0.65)] sm:text-4xl">
-            hi there, welcome! ♡
-          </p>
           <p className="font-display text-5xl leading-[1.02] font-bold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(28,36,26,0.75)] sm:text-7xl md:text-8xl lg:text-[96px]">
             welcome to my
-            <span className="mt-1 block text-sage-100">
-              little portfolio
-              <span aria-hidden="true" className="ml-2 inline-block animate-wiggle">
-                ✿
-              </span>
-            </span>
+            <span className="mt-1 block text-sage-100">little portfolio</span>
           </p>
         </div>
 

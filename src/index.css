@@ -27,43 +27,6 @@
 
   --shadow-cute: 0 10px 30px rgba(102, 124, 85, 0.14);
   --shadow-cute-lg: 0 22px 50px rgba(102, 124, 85, 0.18);
-
-  --animate-float: float 5s ease-in-out infinite;
-  --animate-float-slow: float 7s ease-in-out infinite;
-  --animate-wiggle: wiggle 2.6s ease-in-out infinite;
-  --animate-twinkle: twinkle 2.2s ease-in-out infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-
-  @keyframes wiggle {
-    0%,
-    100% {
-      transform: rotate(-4deg);
-    }
-    50% {
-      transform: rotate(4deg);
-    }
-  }
-
-  @keyframes twinkle {
-    0%,
-    100% {
-      opacity: 0.35;
-      transform: scale(0.85) rotate(0deg);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.1) rotate(12deg);
-    }
-  }
 }
 
 @layer base {
@@ -106,11 +69,6 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #9bb088;
   }
-}
-
-@utility paper-dots {
-  background-image: radial-gradient(rgba(127, 151, 108, 0.26) 1.4px, transparent 1.4px);
-  background-size: 24px 24px;
 }
 
 @utility tape-strip {

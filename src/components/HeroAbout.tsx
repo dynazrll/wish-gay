@@ -2,7 +2,7 @@ import { Code2, GraduationCap, Layers } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { Certificate, Profile, Project, TechItem } from '../types/portfolio';
 import { type FolderPreviewCard, GlassFolderCard } from './GlassFolderCard';
-import { TopographicBg } from './TopographicBg';
+import { GinghamBg } from './GinghamBg';
 
 export type PortfolioTab = 'projects' | 'certificates' | 'stack';
 
@@ -98,27 +98,24 @@ export function HeroAbout({
       id="About"
       className="relative overflow-hidden bg-cream pt-24 pb-24 text-sage-900 lg:pt-28 lg:pb-32"
     >
-      <TopographicBg tone="light" />
+      <GinghamBg tone="light" />
 
-      {/* Soft pastel blobs for a dreamy backdrop */}
+      {/* Soft pastel shapes for a dreamy backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-10 -left-20 h-72 w-72 rounded-full bg-sage-200/50 blur-3xl"
+        className="pointer-events-none absolute -top-10 -left-20 h-64 w-72 rotate-12 rounded-[3.5rem] bg-sage-200/55 blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-blush-100/70 blur-3xl"
+        className="pointer-events-none absolute top-1/3 -right-24 h-72 w-80 -rotate-12 rounded-[4rem] bg-blush-100/75 blur-2xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Centered Section Title */}
         <div className="mb-14 text-center lg:mb-20">
-          <p className="font-hand text-2xl font-semibold text-sage-500">a little about me ♡</p>
+          <p className="font-hand text-2xl font-semibold text-sage-500">a little about me</p>
           <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl lg:text-6xl">
             About Me
-            <span aria-hidden="true" className="ml-2 inline-block animate-wiggle text-sage-400">
-              ✿
-            </span>
           </h2>
         </div>
 
@@ -131,9 +128,6 @@ export function HeroAbout({
             </span>
             <h1 className="mt-2 font-display text-4xl leading-[1.06] font-bold tracking-tight text-sage-800 [text-wrap:balance] sm:text-5xl lg:text-[56px]">
               {profile.name}
-              <span aria-hidden="true" className="ml-1 inline-block text-2xl text-blush-300">
-                ♡
-              </span>
             </h1>
             <div className="mt-8">
               <button
@@ -142,7 +136,7 @@ export function HeroAbout({
                 className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full bg-sage-600 px-6 py-3 text-sm font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[-1deg] hover:bg-sage-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
               >
                 <Layers className="h-4 w-4" aria-hidden="true" />
-                View My Skills ✿
+                View My Skills
               </button>
             </div>
           </div>
@@ -184,24 +178,6 @@ export function HeroAbout({
                   )}
                 </div>
               </div>
-              <span
-                aria-hidden="true"
-                className="absolute top-4 -right-1 z-20 rotate-6 rounded-full border-2 border-white bg-blush-100 px-3 py-1 font-hand text-xl font-semibold text-sage-700 shadow-cute sm:-right-3"
-              >
-                that&apos;s me! ♡
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute top-16 -left-1 animate-float text-3xl text-sage-400 sm:-left-3"
-              >
-                ✿
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute right-0 bottom-12 animate-twinkle text-2xl text-blush-300"
-              >
-                ✧
-              </span>
             </div>
           </div>
 
@@ -220,7 +196,7 @@ export function HeroAbout({
                 className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border-2 border-sage-300 bg-white px-6 py-3 text-sm font-bold text-sage-700 whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[1deg] hover:border-sage-400 hover:bg-sage-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
               >
                 <Code2 className="h-4 w-4" aria-hidden="true" />
-                View Projects ♡
+                View Projects
               </button>
             </div>
           </div>
@@ -230,12 +206,7 @@ export function HeroAbout({
         <div className="mt-24 grid grid-cols-1 gap-12 border-t-2 border-dashed border-sage-200 pt-16 lg:grid-cols-12 lg:gap-10">
           {/* Left: Education Timeline */}
           <div className="lg:col-span-5">
-            <h3 className="font-display text-xl font-bold text-sage-800">
-              Education
-              <span aria-hidden="true" className="ml-1.5 text-base text-sage-400">
-                ✎
-              </span>
-            </h3>
+            <h3 className="font-display text-xl font-bold text-sage-800">Education</h3>
             <div className="mt-7 flex items-start gap-4">
               <div
                 aria-hidden="true"
@@ -257,19 +228,14 @@ export function HeroAbout({
           {/* Right: Core Tech Stack */}
           <div className="lg:col-span-7">
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-xl font-bold text-sage-800">
-                My Skill
-                <span aria-hidden="true" className="ml-1.5 text-base text-sage-400">
-                  ✧
-                </span>
-              </h3>
+              <h3 className="font-display text-xl font-bold text-sage-800">My Skill</h3>
               <span className="rounded-full bg-sage-100 px-3 py-1 font-mono text-xs font-semibold text-sage-600 tabular-nums">
                 {techStack.length} {techStack.length === 1 ? 'skill' : 'skills'}
               </span>
             </div>
 
             {techStack.length === 0 ? (
-              <p className="mt-6 text-sm text-sage-600">Skills coming soon ✿</p>
+              <p className="mt-6 text-sm text-sage-600">Skills coming soon</p>
             ) : (
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {techStack.map((item) => (

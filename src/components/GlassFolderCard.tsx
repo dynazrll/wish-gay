@@ -279,12 +279,7 @@ export function GlassFolderCard({
             <p className="font-display text-3xl leading-none font-bold tracking-tight text-sage-800 tabular-nums">
               {count}
             </p>
-            <p className="mt-1 text-sm font-bold text-sage-700">
-              {label}
-              <span aria-hidden="true" className="ml-1 text-sage-500">
-                ♡
-              </span>
-            </p>
+            <p className="mt-1 text-sm font-bold text-sage-700">{label}</p>
           </div>
 
           <div className="pointer-events-auto relative">

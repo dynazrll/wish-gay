@@ -163,26 +163,26 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-xl font-bold text-zinc-950">Projects</h2>
-        <p className="mt-1 text-sm text-zinc-600">
+        <h2 className="font-display text-xl font-bold text-sage-900">Projects</h2>
+        <p className="mt-1 text-sm text-sage-600">
           Add projects with screenshots, tech tags, live demos, and GitHub links.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-zinc-200 bg-zinc-50/70 p-5"
+        className="space-y-4 rounded-2xl border-2 border-sage-100 bg-sage-50/70 p-5"
         noValidate
       >
         <div className="flex items-center justify-between">
-          <h3 className="font-display text-base font-bold text-zinc-900">
+          <h3 className="font-display text-base font-bold text-sage-800">
             {editingId ? 'Edit Project' : 'New Project'}
           </h3>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-950"
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-sage-600 hover:text-sage-900"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Cancel edit
@@ -192,7 +192,7 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="project-title" className="block text-sm font-medium text-zinc-800">
+            <label htmlFor="project-title" className="block text-sm font-medium text-sage-700">
               Project Title
             </label>
             <input
@@ -202,12 +202,12 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Student Portal"
               required
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="project-tags" className="block text-sm font-medium text-zinc-800">
+            <label htmlFor="project-tags" className="block text-sm font-medium text-sage-700">
               Tech Tags (comma-separated)
             </label>
             <input
@@ -216,13 +216,13 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
               value={techTagsInput}
               onChange={(e) => setTechTagsInput(e.target.value)}
               placeholder="Next.js, Laravel, MySQL"
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="project-description" className="block text-sm font-medium text-zinc-800">
+          <label htmlFor="project-description" className="block text-sm font-medium text-sage-700">
             Description
           </label>
           <textarea
@@ -232,13 +232,13 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Describe what the project does and what you built."
             required
-            className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="project-live" className="block text-sm font-medium text-zinc-800">
+            <label htmlFor="project-live" className="block text-sm font-medium text-sage-700">
               Live URL (optional)
             </label>
             <input
@@ -247,12 +247,12 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
               value={liveUrl}
               onChange={(e) => setLiveUrl(e.target.value)}
               placeholder="https://example.vercel.app"
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="project-github" className="block text-sm font-medium text-zinc-800">
+            <label htmlFor="project-github" className="block text-sm font-medium text-sage-700">
               GitHub URL (optional)
             </label>
             <input
@@ -261,13 +261,13 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
               value={githubUrl}
               onChange={(e) => setGithubUrl(e.target.value)}
               placeholder="https://github.com/username/repo"
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-100">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border-2 border-sage-200 bg-white px-4 py-2 text-sm font-medium text-sage-700 hover:bg-sage-100">
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>{uploading ? 'Uploading...' : 'Upload Screenshot'}</span>
             <input
@@ -285,12 +285,12 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
                 src={imageUrl}
                 alt="Project preview"
                 referrerPolicy="no-referrer"
-                className="h-12 w-20 rounded-md border border-zinc-200 object-cover"
+                className="h-12 w-20 rounded-md border border-sage-200 object-cover"
               />
               <button
                 type="button"
                 onClick={() => setImageUrl('')}
-                className="cursor-pointer text-xs font-medium text-zinc-600 hover:text-red-600"
+                className="cursor-pointer text-xs font-medium text-sage-600 hover:text-red-600"
               >
                 Remove image
               </button>
@@ -298,12 +298,12 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
           )}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-zinc-800">
+        <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-sage-700">
           <input
             type="checkbox"
             checked={showInFolder}
             onChange={(e) => setShowInFolder(e.target.checked)}
-            className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-500"
+            className="h-4 w-4 rounded border-sage-200 text-sage-600 focus:ring-sage-400"
           />
           <span>Show in Projects folder preview (others viewable via the &ldquo;...&rdquo; button)</span>
         </label>
@@ -314,7 +314,7 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
             className={`rounded-lg px-3.5 py-2.5 text-sm ${
               status.type === 'error'
                 ? 'border border-red-200 bg-red-50 text-red-700'
-                : 'border border-emerald-200 bg-emerald-50 text-emerald-800'
+                : 'border border-sage-300 bg-sage-100 text-sage-800'
             }`}
           >
             {status.text}
@@ -325,7 +325,7 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sage-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-700 disabled:opacity-60"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             {saving ? 'Saving...' : editingId ? 'Save Project' : 'Add Project'}
@@ -334,11 +334,11 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
       </form>
 
       {projects.length === 0 ? (
-        <p className="rounded-xl border border-zinc-200 bg-white px-6 py-8 text-center text-sm text-zinc-500">
+        <p className="rounded-2xl border-2 border-sage-100 bg-white px-6 py-8 text-center text-sm text-sage-500">
           No projects published yet. The public Portfolio section will display &ldquo;Projects coming soon&rdquo;.
         </p>
       ) : (
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+        <ul className="divide-y divide-sage-100 rounded-2xl border-2 border-sage-100 bg-white">
           {projects.map((project) => (
             <li
               key={project.id}
@@ -350,19 +350,19 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
                     src={project.imageUrl}
                     alt={project.title}
                     referrerPolicy="no-referrer"
-                    className="h-14 w-22 shrink-0 rounded-lg border border-zinc-200 object-cover"
+                    className="h-14 w-22 shrink-0 rounded-xl border-2 border-sage-200 object-cover"
                   />
                 ) : (
-                  <div className="flex h-14 w-22 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100 text-xs text-zinc-400">
+                  <div className="flex h-14 w-22 shrink-0 items-center justify-center rounded-xl border-2 border-sage-200 bg-sage-100 text-xs text-sage-400">
                     No image
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate font-display text-base font-bold text-zinc-950">
+                  <p className="truncate font-display text-base font-bold text-sage-900">
                     {project.title}
                   </p>
                   {project.techTags.length > 0 && (
-                    <p className="truncate text-xs text-zinc-500">
+                    <p className="truncate text-xs text-sage-500">
                       {project.techTags.join(' · ')}
                     </p>
                   )}
@@ -375,10 +375,10 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
                   disabled={togglingId === project.id}
                   onClick={() => handleToggleFolder(project)}
                   title={project.showInFolder ? 'Remove from folder preview' : 'Show in folder preview'}
-                  className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${
+                  className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border-2 border-sage-200 px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${
                     project.showInFolder
-                      ? 'border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100'
-                      : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
+                      ? 'border-sage-300 bg-sage-100 text-sage-700 hover:bg-sage-200'
+                      : 'border-sage-200 bg-white text-sage-600 hover:bg-sage-100 hover:text-sage-900'
                   }`}
                 >
                   {project.showInFolder ? (
@@ -392,7 +392,7 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
                   type="button"
                   onClick={() => startEdit(project)}
                   aria-label={`Edit ${project.title}`}
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-2 border-sage-200 text-sage-600 hover:bg-sage-100 hover:text-sage-900"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
@@ -400,7 +400,7 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
                   type="button"
                   onClick={() => handleDelete(project)}
                   aria-label={`Delete ${project.title}`}
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-zinc-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-2 border-sage-200 text-sage-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

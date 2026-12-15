@@ -83,16 +83,16 @@ export function GalleryManager({ gallery, onUpdated }: GalleryManagerProps) {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-xl font-bold text-zinc-950">Photo Montage</h2>
-        <p className="mt-1 text-sm text-zinc-600">
+        <h2 className="font-display text-xl font-bold text-sage-900">Photo Montage</h2>
+        <p className="mt-1 text-sm text-sage-600">
           Upload photos that zoom smoothly through the 3D scroll montage right before your Contact
           section. You can select multiple photos at once.
         </p>
       </div>
 
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col gap-4 rounded-2xl border-2 border-sage-100 bg-sage-50/70 p-4 sm:flex-row sm:items-end">
         <div className="flex-1">
-          <label htmlFor="gallery-caption" className="block text-sm font-medium text-zinc-800">
+          <label htmlFor="gallery-caption" className="block text-sm font-medium text-sage-700">
             Caption (optional, for single upload)
           </label>
           <input
@@ -101,11 +101,11 @@ export function GalleryManager({ gallery, onUpdated }: GalleryManagerProps) {
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             placeholder="e.g. Hackathon Team 2026"
-            className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
           />
         </div>
 
-        <label className="inline-flex min-h-10.5 cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
+        <label className="inline-flex min-h-10.5 cursor-pointer items-center justify-center gap-2 rounded-full bg-sage-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-700">
           <Upload className="h-4 w-4" aria-hidden="true" />
           <span>{uploading ? 'Uploading...' : 'Upload Photos'}</span>
           <input
@@ -125,7 +125,7 @@ export function GalleryManager({ gallery, onUpdated }: GalleryManagerProps) {
           className={`rounded-lg px-3.5 py-2.5 text-sm ${
             status.type === 'error'
               ? 'border border-red-200 bg-red-50 text-red-700'
-              : 'border border-emerald-200 bg-emerald-50 text-emerald-800'
+              : 'border border-sage-300 bg-sage-100 text-sage-800'
           }`}
         >
           {status.text}
@@ -133,7 +133,7 @@ export function GalleryManager({ gallery, onUpdated }: GalleryManagerProps) {
       )}
 
       {gallery.length === 0 ? (
-        <p className="rounded-xl border border-zinc-200 bg-white px-6 py-8 text-center text-sm text-zinc-500">
+        <p className="rounded-2xl border-2 border-sage-100 bg-white px-6 py-8 text-center text-sm text-sage-500">
           No montage photos uploaded yet. Upload 4–8 photos for the best 3D scroll effect.
         </p>
       ) : (
@@ -141,9 +141,9 @@ export function GalleryManager({ gallery, onUpdated }: GalleryManagerProps) {
           {gallery.map((photo) => (
             <div
               key={photo.id}
-              className="group relative overflow-hidden rounded-xl border border-zinc-200 bg-white"
+              className="group relative overflow-hidden rounded-2xl border-2 border-sage-100 bg-white"
             >
-              <div className="aspect-[4/5] w-full overflow-hidden bg-zinc-100">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-sage-100">
                 <img
                   src={photo.imageUrl}
                   alt={photo.caption || 'Montage photo'}
@@ -152,7 +152,7 @@ export function GalleryManager({ gallery, onUpdated }: GalleryManagerProps) {
                 />
               </div>
               <div className="flex items-center justify-between gap-2 px-3 py-2">
-                <p className="truncate text-xs font-medium text-zinc-700">
+                <p className="truncate text-xs font-medium text-sage-700">
                   {photo.caption || 'Untitled'}
                 </p>
                 <button
@@ -160,7 +160,7 @@ export function GalleryManager({ gallery, onUpdated }: GalleryManagerProps) {
                   disabled={deletingId === photo.id}
                   onClick={() => handleDelete(photo)}
                   aria-label={`Delete ${photo.caption || 'photo'}`}
-                  className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-zinc-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                  className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border-2 border-sage-200 text-sage-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

@@ -104,15 +104,15 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       <div>
-        <h2 className="font-display text-xl font-bold text-zinc-950">Profile Details</h2>
-        <p className="mt-1 text-sm text-zinc-600">
+        <h2 className="font-display text-xl font-bold text-sage-900">Profile Details</h2>
+        <p className="mt-1 text-sm text-sage-600">
           Update the details displayed in your public Hero and About section.
         </p>
       </div>
 
       {/* Photo uploader */}
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 sm:flex-row sm:items-center">
-        <div className="h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-900">
+      <div className="flex flex-col gap-4 rounded-2xl border-2 border-sage-100 bg-sage-50/70 p-4 sm:flex-row sm:items-center">
+        <div className="h-24 w-20 shrink-0 overflow-hidden rounded-xl border-2 border-sage-200 bg-sage-800">
           {photoUrl ? (
             <img
               src={photoUrl}
@@ -121,14 +121,14 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
               className="h-full w-full object-cover object-top"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-xs font-medium text-zinc-400">
+            <div className="flex h-full w-full items-center justify-center text-xs font-medium text-sage-400">
               No photo
             </div>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border-2 border-sage-200 bg-white px-4 py-2 text-sm font-medium text-sage-700 transition-colors hover:bg-sage-100">
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>{uploading ? 'Uploading...' : 'Upload Photo'}</span>
             <input
@@ -144,19 +144,19 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
             <button
               type="button"
               onClick={() => setPhotoUrl('')}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-600 hover:border-red-200 hover:text-red-600"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border-2 border-sage-200 bg-white px-3 py-2 text-sm font-medium text-sage-600 hover:border-red-200 hover:text-red-600"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               Remove
             </button>
           )}
-          <p className="w-full text-xs text-zinc-500">PNG, JPG, WebP, or GIF up to 4MB.</p>
+          <p className="w-full text-xs text-sage-500">PNG, JPG, WebP, or GIF up to 4MB.</p>
         </div>
       </div>
 
       {/* Hero background uploader */}
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 sm:flex-row sm:items-center">
-        <div className="h-24 w-40 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-900">
+      <div className="flex flex-col gap-4 rounded-2xl border-2 border-sage-100 bg-sage-50/70 p-4 sm:flex-row sm:items-center">
+        <div className="h-24 w-40 shrink-0 overflow-hidden rounded-xl border-2 border-sage-200 bg-sage-800">
           <img
             src={heroImageUrl || DEFAULT_HERO_IMAGE_URL}
             alt="Hero background preview"
@@ -166,8 +166,8 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <p className="w-full text-sm font-medium text-zinc-800">Hero Background Image</p>
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100">
+          <p className="w-full text-sm font-medium text-sage-700">Hero Background Image</p>
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border-2 border-sage-200 bg-white px-4 py-2 text-sm font-medium text-sage-700 transition-colors hover:bg-sage-100">
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>{uploadingHero ? 'Uploading...' : 'Upload Hero Image'}</span>
             <input
@@ -183,13 +183,13 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
             <button
               type="button"
               onClick={() => setHeroImageUrl(DEFAULT_HERO_IMAGE_URL)}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-600 hover:border-zinc-300 hover:text-zinc-900"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border-2 border-sage-200 bg-white px-3 py-2 text-sm font-medium text-sage-600 hover:border-sage-200 hover:text-sage-800"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Reset Default
             </button>
           )}
-          <p className="w-full text-xs text-zinc-500">
+          <p className="w-full text-xs text-sage-500">
             Landscape image recommended (e.g. 1920x1080). PNG, JPG, WebP, or GIF up to 4MB.
           </p>
         </div>
@@ -197,7 +197,7 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="profile-name" className="block text-sm font-medium text-zinc-800">
+          <label htmlFor="profile-name" className="block text-sm font-medium text-sage-700">
             Full Name
           </label>
           <input
@@ -206,12 +206,12 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="profile-role" className="block text-sm font-medium text-zinc-800">
+          <label htmlFor="profile-role" className="block text-sm font-medium text-sage-700">
             Role
           </label>
           <input
@@ -220,13 +220,13 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
             value={role}
             onChange={(e) => setRole(e.target.value)}
             required
-            className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="profile-school" className="block text-sm font-medium text-zinc-800">
+        <label htmlFor="profile-school" className="block text-sm font-medium text-sage-700">
           Education / School
         </label>
         <input
@@ -234,12 +234,12 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
           type="text"
           value={school}
           onChange={(e) => setSchool(e.target.value)}
-          className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
         />
       </div>
 
       <div>
-        <label htmlFor="profile-bio" className="block text-sm font-medium text-zinc-800">
+        <label htmlFor="profile-bio" className="block text-sm font-medium text-sage-700">
           Bio
         </label>
         <textarea
@@ -247,7 +247,7 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
           rows={4}
           value={bio}
           onChange={(e) => setBio(e.target.value)}
-          className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
         />
       </div>
 
@@ -257,7 +257,7 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
           className={`rounded-lg px-3.5 py-2.5 text-sm ${
             status.type === 'error'
               ? 'border border-red-200 bg-red-50 text-red-700'
-              : 'border border-emerald-200 bg-emerald-50 text-emerald-800'
+              : 'border border-sage-300 bg-sage-100 text-sage-800'
           }`}
         >
           {status.text}
@@ -268,7 +268,7 @@ export function ProfileForm({ profile, onUpdated }: ProfileFormProps) {
         <button
           type="submit"
           disabled={saving || uploading || uploadingHero}
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-sage-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving ? 'Saving...' : 'Save Profile'}
         </button>

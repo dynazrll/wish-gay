@@ -26,8 +26,8 @@ function getInitials(name: string): string {
 const ACCENT_CYCLE: Array<NonNullable<FolderPreviewCard['accent']>> = [
   'cream',
   'light',
-  'blue',
-  'slate',
+  'sage',
+  'blush',
 ];
 
 export function HeroAbout({
@@ -96,104 +96,160 @@ export function HeroAbout({
   return (
     <section
       id="About"
-      className="relative overflow-hidden bg-[#030712] pt-24 pb-24 text-white lg:pt-28 lg:pb-32"
+      className="relative overflow-hidden bg-cream pt-24 pb-24 text-sage-900 lg:pt-28 lg:pb-32"
     >
-      <TopographicBg tone="dark" />
+      <TopographicBg tone="light" />
+
+      {/* Soft pastel blobs for a dreamy backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 -left-20 h-72 w-72 rounded-full bg-sage-200/50 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-blush-100/70 blur-3xl"
+      />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Centered Section Title */}
         <div className="mb-14 text-center lg:mb-20">
-          <h2 className="font-display text-4xl font-bold tracking-tight text-[#f0f0ff] sm:text-5xl lg:text-6xl">
+          <p className="font-hand text-2xl font-semibold text-sage-500">a little about me ♡</p>
+          <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl lg:text-6xl">
             About Me
+            <span aria-hidden="true" className="ml-2 inline-block animate-wiggle text-sage-400">
+              ✿
+            </span>
           </h2>
         </div>
 
-        {/* Iconic 3-column composition matching ekawahyu-portofolio.vercel.app */}
+        {/* Iconic 3-column composition */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          {/* Left Column: hi, im + Large Name + Blue CTA */}
+          {/* Left Column: hi, im + Large Name + CTA */}
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-4">
-            <span className="font-display text-4xl font-bold tracking-tight text-blue-500 sm:text-5xl lg:text-[54px]">
-              hi, im
+            <span className="font-hand text-5xl leading-none font-semibold text-sage-500 sm:text-6xl lg:text-[58px]">
+              hi, i&apos;m
             </span>
-            <h1 className="mt-1 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white [text-wrap:balance] sm:text-5xl lg:text-[58px]">
+            <h1 className="mt-2 font-display text-4xl leading-[1.06] font-bold tracking-tight text-sage-800 [text-wrap:balance] sm:text-5xl lg:text-[56px]">
               {profile.name}
+              <span aria-hidden="true" className="ml-1 inline-block text-2xl text-blush-300">
+                ♡
+              </span>
             </h1>
             <div className="mt-8">
               <button
                 type="button"
                 onClick={() => onSelectPortfolioTab('stack')}
-                className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shadow-[0_6px_22px_rgba(37,99,235,0.35)] transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full bg-sage-600 px-6 py-3 text-sm font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[-1deg] hover:bg-sage-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
               >
                 <Layers className="h-4 w-4" aria-hidden="true" />
-                View My Skill
+                View My Skills ✿
               </button>
             </div>
           </div>
 
-          {/* Center Column: Borderless floating portrait fading naturally into #030712 */}
+          {/* Center Column: Scrapbook-style portrait */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-4">
-            <div className="relative flex h-[380px] w-full max-w-[340px] items-end justify-center sm:h-[440px]">
-              {showImage ? (
-                <img
-                  src={profile.photoUrl}
-                  alt={`${profile.name} portrait`}
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover object-top [mask-image:radial-gradient(ellipse_78%_84%_at_50%_42%,black_52%,transparent_100%)]"
-                />
-              ) : (
-                <div className="flex h-72 w-72 flex-col items-center justify-center rounded-full border border-white/10 bg-[#0B1224]/80 text-center">
-                  <span className="font-display text-5xl font-extrabold tracking-tight text-blue-500">
-                    {getInitials(profile.name) || 'MD'}
-                  </span>
-                  <span className="mt-2 text-sm text-zinc-400">{profile.role}</span>
+            <div className="relative flex h-[400px] w-full max-w-[340px] items-center justify-center sm:h-[460px]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-5 top-8 bottom-4 rotate-[-4deg] rounded-[2.6rem] bg-sage-200/80"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-10 bottom-0 h-16 rounded-full bg-sage-300/50 blur-xl"
+              />
+              <span
+                aria-hidden="true"
+                className="tape-strip absolute -top-1 left-1/2 z-20 h-7 w-24 -translate-x-1/2 -rotate-3 rounded-md bg-blush-200/85 shadow-sm"
+              />
+              <div className="relative h-full w-full rotate-[2deg] rounded-[2.6rem] border-2 border-white bg-white p-3 shadow-cute-lg transition-transform duration-300 hover:rotate-0 hover:scale-[1.02]">
+                <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-sage-900">
+                  {showImage ? (
+                    <img
+                      src={profile.photoUrl}
+                      alt={`${profile.name} portrait`}
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgFailed(true)}
+                      className="h-full w-full object-cover object-top brightness-110"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                      <span className="font-display text-5xl font-bold tracking-tight text-sage-200">
+                        {getInitials(profile.name) || 'MD'}
+                      </span>
+                      <span className="mt-2 text-sm font-semibold text-sage-300">
+                        {profile.role}
+                      </span>
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
+              <span
+                aria-hidden="true"
+                className="absolute top-4 -right-1 z-20 rotate-6 rounded-full border-2 border-white bg-blush-100 px-3 py-1 font-hand text-xl font-semibold text-sage-700 shadow-cute sm:-right-3"
+              >
+                that&apos;s me! ♡
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute top-16 -left-1 animate-float text-3xl text-sage-400 sm:-left-3"
+              >
+                ✿
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute right-0 bottom-12 animate-twinkle text-2xl text-blush-300"
+              >
+                ✧
+              </span>
             </div>
           </div>
 
           {/* Right Column: Bio + Education Summary + View Projects CTA */}
           <div className="order-3 flex flex-col items-start lg:col-span-4">
-            <p className="text-base leading-relaxed text-zinc-200 sm:text-lg">
+            <p className="text-base leading-relaxed font-medium text-sage-700 sm:text-lg">
               {profile.bio}
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-sage-600 sm:text-base">
               {profile.role} · {profile.school}
             </p>
             <div className="mt-8">
               <button
                 type="button"
                 onClick={() => onSelectPortfolioTab('projects')}
-                className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shadow-[0_6px_22px_rgba(37,99,235,0.35)] transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border-2 border-sage-300 bg-white px-6 py-3 text-sm font-bold text-sage-700 whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[1deg] hover:border-sage-400 hover:bg-sage-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
               >
                 <Code2 className="h-4 w-4" aria-hidden="true" />
-                View Projects
+                View Projects ♡
               </button>
             </div>
           </div>
         </div>
 
         {/* Education Timeline & Tech Stack Summary Strip */}
-        <div className="mt-24 grid grid-cols-1 gap-12 border-t border-white/10 pt-16 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-24 grid grid-cols-1 gap-12 border-t-2 border-dashed border-sage-200 pt-16 lg:grid-cols-12 lg:gap-10">
           {/* Left: Education Timeline */}
           <div className="lg:col-span-5">
-            <h3 className="font-display text-xl font-bold text-white">Education</h3>
+            <h3 className="font-display text-xl font-bold text-sage-800">
+              Education
+              <span aria-hidden="true" className="ml-1.5 text-base text-sage-400">
+                ✎
+              </span>
+            </h3>
             <div className="mt-7 flex items-start gap-4">
               <div
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white font-display text-sm font-bold text-[#030712] shadow-[0_0_24px_rgba(255,255,255,0.28)]"
+                className="flex h-10 w-10 shrink-0 -rotate-6 items-center justify-center rounded-full border-2 border-white bg-sage-500 font-display text-sm font-bold text-white shadow-cute"
               >
                 1
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-base font-bold text-white">
-                  <GraduationCap className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-base font-bold text-sage-800">
+                  <GraduationCap className="h-4 w-4 shrink-0 text-sage-500" aria-hidden="true" />
                   <span>{schoolHeadline || profile.school}</span>
                 </div>
-                <p className="mt-1.5 text-sm font-semibold text-zinc-200">
-                  {schoolProgram}
-                </p>
-                <p className="mt-1 text-xs text-zinc-400">{profile.role}</p>
+                <p className="mt-1.5 text-sm font-semibold text-sage-700">{schoolProgram}</p>
+                <p className="mt-1 text-xs text-sage-600">{profile.role}</p>
               </div>
             </div>
           </div>
@@ -201,25 +257,30 @@ export function HeroAbout({
           {/* Right: Core Tech Stack */}
           <div className="lg:col-span-7">
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-xl font-bold text-white">My Skill</h3>
-              <span className="font-mono text-xs text-zinc-400 tabular-nums">
+              <h3 className="font-display text-xl font-bold text-sage-800">
+                My Skill
+                <span aria-hidden="true" className="ml-1.5 text-base text-sage-400">
+                  ✧
+                </span>
+              </h3>
+              <span className="rounded-full bg-sage-100 px-3 py-1 font-mono text-xs font-semibold text-sage-600 tabular-nums">
                 {techStack.length} {techStack.length === 1 ? 'skill' : 'skills'}
               </span>
             </div>
 
             {techStack.length === 0 ? (
-              <p className="mt-6 text-sm text-zinc-400">Skills coming soon.</p>
+              <p className="mt-6 text-sm text-sage-600">Skills coming soon ✿</p>
             ) : (
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {techStack.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0A1020]/80 px-4 py-3 transition-colors hover:border-blue-500/40"
+                    className="flex items-center justify-between gap-2 rounded-2xl border-2 border-sage-100 bg-white/85 px-4 py-3 shadow-[0_4px_14px_rgba(102,124,85,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-300 hover:bg-white"
                   >
-                    <span className="truncate font-display text-sm font-semibold text-white">
+                    <span className="truncate font-display text-sm font-semibold text-sage-800">
                       {item.name}
                     </span>
-                    <span className="shrink-0 text-[11px] text-zinc-400">
+                    <span className="shrink-0 text-[11px] font-semibold text-sage-500">
                       {item.category}
                     </span>
                   </div>
@@ -229,7 +290,7 @@ export function HeroAbout({
           </div>
         </div>
 
-        {/* Iconic 3 Interactive Frosted Glass Folder Cards */}
+        {/* Iconic 3 Interactive Folder Cards */}
         <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 lg:gap-8">
           <GlassFolderCard
             count={projects.length}

@@ -153,26 +153,26 @@ export function CertificatesManager({
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-xl font-bold text-zinc-950">Certificates</h2>
-        <p className="mt-1 text-sm text-zinc-600">
+        <h2 className="font-display text-xl font-bold text-sage-900">Certificates</h2>
+        <p className="mt-1 text-sm text-sage-600">
           Add verified course completions, competition certificates, and credentials.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-zinc-200 bg-zinc-50/70 p-5"
+        className="space-y-4 rounded-2xl border-2 border-sage-100 bg-sage-50/70 p-5"
         noValidate
       >
         <div className="flex items-center justify-between">
-          <h3 className="font-display text-base font-bold text-zinc-900">
+          <h3 className="font-display text-base font-bold text-sage-800">
             {editingId ? 'Edit Certificate' : 'New Certificate'}
           </h3>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-950"
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-sage-600 hover:text-sage-900"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Cancel edit
@@ -182,7 +182,7 @@ export function CertificatesManager({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="cert-title" className="block text-sm font-medium text-zinc-800">
+            <label htmlFor="cert-title" className="block text-sm font-medium text-sage-700">
               Certificate Title
             </label>
             <input
@@ -192,12 +192,12 @@ export function CertificatesManager({
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Responsive Web Design"
               required
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="cert-issuer" className="block text-sm font-medium text-zinc-800">
+            <label htmlFor="cert-issuer" className="block text-sm font-medium text-sage-700">
               Issuer
             </label>
             <input
@@ -207,12 +207,12 @@ export function CertificatesManager({
               onChange={(e) => setIssuer(e.target.value)}
               placeholder="e.g. freeCodeCamp"
               required
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="cert-date" className="block text-sm font-medium text-zinc-800">
+            <label htmlFor="cert-date" className="block text-sm font-medium text-sage-700">
               Date
             </label>
             <input
@@ -222,13 +222,13 @@ export function CertificatesManager({
               onChange={(e) => setDate(e.target.value)}
               placeholder="e.g. Dec 2026"
               required
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border-2 border-sage-200 bg-white px-3.5 py-2.5 text-sm text-sage-900 focus:border-sage-500 focus:outline-none"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-100">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border-2 border-sage-200 bg-white px-4 py-2 text-sm font-medium text-sage-700 hover:bg-sage-100">
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>{uploading ? 'Uploading...' : 'Upload Certificate Image'}</span>
             <input
@@ -246,12 +246,12 @@ export function CertificatesManager({
                 src={imageUrl}
                 alt="Certificate preview"
                 referrerPolicy="no-referrer"
-                className="h-12 w-18 rounded-md border border-zinc-200 object-cover"
+                className="h-12 w-18 rounded-md border border-sage-200 object-cover"
               />
               <button
                 type="button"
                 onClick={() => setImageUrl('')}
-                className="cursor-pointer text-xs font-medium text-zinc-600 hover:text-red-600"
+                className="cursor-pointer text-xs font-medium text-sage-600 hover:text-red-600"
               >
                 Remove image
               </button>
@@ -259,12 +259,12 @@ export function CertificatesManager({
           )}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-zinc-800">
+        <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-sage-700">
           <input
             type="checkbox"
             checked={showInFolder}
             onChange={(e) => setShowInFolder(e.target.checked)}
-            className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-500"
+            className="h-4 w-4 rounded border-sage-200 text-sage-600 focus:ring-sage-400"
           />
           <span>Show in Certificates folder preview (others viewable via the &ldquo;...&rdquo; button)</span>
         </label>
@@ -275,7 +275,7 @@ export function CertificatesManager({
             className={`rounded-lg px-3.5 py-2.5 text-sm ${
               status.type === 'error'
                 ? 'border border-red-200 bg-red-50 text-red-700'
-                : 'border border-emerald-200 bg-emerald-50 text-emerald-800'
+                : 'border border-sage-300 bg-sage-100 text-sage-800'
             }`}
           >
             {status.text}
@@ -286,7 +286,7 @@ export function CertificatesManager({
           <button
             type="submit"
             disabled={saving || uploading}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sage-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-700 disabled:opacity-60"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             {saving ? 'Saving...' : editingId ? 'Save Certificate' : 'Add Certificate'}
@@ -295,11 +295,11 @@ export function CertificatesManager({
       </form>
 
       {certificates.length === 0 ? (
-        <p className="rounded-xl border border-zinc-200 bg-white px-6 py-8 text-center text-sm text-zinc-500">
+        <p className="rounded-2xl border-2 border-sage-100 bg-white px-6 py-8 text-center text-sm text-sage-500">
           No certificates added yet. The public Certificates tab will display &ldquo;Certificates coming soon&rdquo;.
         </p>
       ) : (
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+        <ul className="divide-y divide-sage-100 rounded-2xl border-2 border-sage-100 bg-white">
           {certificates.map((cert) => (
             <li
               key={cert.id}
@@ -311,18 +311,18 @@ export function CertificatesManager({
                     src={cert.imageUrl}
                     alt={cert.title}
                     referrerPolicy="no-referrer"
-                    className="h-14 w-20 shrink-0 rounded-lg border border-zinc-200 object-cover"
+                    className="h-14 w-20 shrink-0 rounded-xl border-2 border-sage-200 object-cover"
                   />
                 ) : (
-                  <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100 text-xs text-zinc-400">
+                  <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-sage-200 bg-sage-100 text-xs text-sage-400">
                     No image
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate font-display text-base font-bold text-zinc-950">
+                  <p className="truncate font-display text-base font-bold text-sage-900">
                     {cert.title}
                   </p>
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-sage-500">
                     {cert.issuer} · <span className="font-mono tabular-nums">{cert.date}</span>
                   </p>
                 </div>
@@ -334,10 +334,10 @@ export function CertificatesManager({
                   disabled={togglingId === cert.id}
                   onClick={() => handleToggleFolder(cert)}
                   title={cert.showInFolder ? 'Remove from folder preview' : 'Show in folder preview'}
-                  className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${
+                  className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border-2 border-sage-200 px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${
                     cert.showInFolder
-                      ? 'border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100'
-                      : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
+                      ? 'border-sage-300 bg-sage-100 text-sage-700 hover:bg-sage-200'
+                      : 'border-sage-200 bg-white text-sage-600 hover:bg-sage-100 hover:text-sage-900'
                   }`}
                 >
                   {cert.showInFolder ? (
@@ -351,7 +351,7 @@ export function CertificatesManager({
                   type="button"
                   onClick={() => startEdit(cert)}
                   aria-label={`Edit ${cert.title}`}
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-2 border-sage-200 text-sage-600 hover:bg-sage-100 hover:text-sage-900"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
@@ -359,7 +359,7 @@ export function CertificatesManager({
                   type="button"
                   onClick={() => handleDelete(cert)}
                   aria-label={`Delete ${cert.title}`}
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-zinc-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-2 border-sage-200 text-sage-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

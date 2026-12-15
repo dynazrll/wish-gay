@@ -60,15 +60,20 @@ export default function App() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#030712] px-6 text-center text-white">
-        <h1 className="font-display text-2xl font-bold">Unable to load portfolio</h1>
-        <p className="mt-2 text-sm text-zinc-400">{error}</p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-cream px-6 text-center text-sage-900">
+        <span aria-hidden="true" className="text-4xl">
+          ✿
+        </span>
+        <h1 className="mt-3 font-display text-2xl font-bold text-sage-800">
+          Unable to load portfolio
+        </h1>
+        <p className="mt-2 text-sm text-sage-600">{error}</p>
         <button
           type="button"
           onClick={loadContent}
-          className="mt-6 cursor-pointer rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="mt-6 cursor-pointer rounded-full bg-sage-600 px-6 py-2.5 text-sm font-bold text-white shadow-cute transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-700"
         >
-          Try Again
+          Try Again ♡
         </button>
       </div>
     );
@@ -76,7 +81,10 @@ export default function App() {
 
   if (!content) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#030712] text-sm text-zinc-400">
+      <div className="flex min-h-screen items-center justify-center gap-2 bg-cream text-sm font-semibold text-sage-600">
+        <span aria-hidden="true" className="animate-wiggle text-xl">
+          ✿
+        </span>
         Loading portfolio...
       </div>
     );
@@ -93,7 +101,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white">
+    <div className="min-h-screen bg-cream text-sage-900">
       <Navbar />
       <main>
         <ParallaxHero heroImageUrl={content.profile.heroImageUrl} />

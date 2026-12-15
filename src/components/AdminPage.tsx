@@ -63,20 +63,23 @@ export function AdminPage({
 
   if (authError) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#030712] px-6 text-center text-white">
-        <p className="text-sm text-red-300">{authError}</p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-cream px-6 text-center text-sage-900">
+        <span aria-hidden="true" className="text-3xl">
+          ✿
+        </span>
+        <p className="mt-2 text-sm font-semibold text-red-700">{authError}</p>
         <div className="mt-4 flex gap-3">
           <button
             type="button"
             onClick={loadAuth}
-            className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            className="cursor-pointer rounded-full bg-sage-600 px-5 py-2 text-sm font-bold text-white shadow-cute transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-700"
           >
             Retry
           </button>
           <button
             type="button"
             onClick={onBackToSite}
-            className="cursor-pointer rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white"
+            className="cursor-pointer rounded-full border-2 border-sage-200 bg-white px-5 py-2 text-sm font-bold text-sage-600 transition-colors hover:bg-sage-50 hover:text-sage-800"
           >
             Back to portfolio
           </button>
@@ -87,7 +90,10 @@ export function AdminPage({
 
   if (!authStatus) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#030712] text-sm text-zinc-400">
+      <div className="flex min-h-screen items-center justify-center gap-2 bg-cream text-sm font-semibold text-sage-600">
+        <span aria-hidden="true" className="animate-wiggle text-xl">
+          ✿
+        </span>
         Checking session...
       </div>
     );
@@ -104,23 +110,26 @@ export function AdminPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-zinc-950">
-      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white">
+    <div className="min-h-screen bg-cream text-sage-900">
+      <header className="sticky top-0 z-30 border-b-2 border-sage-100 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={onBackToSite}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-sm font-medium text-zinc-600 whitespace-nowrap hover:text-zinc-950"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-sm font-bold text-sage-600 whitespace-nowrap transition-colors hover:text-sage-800"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               View Site
             </button>
-            <span aria-hidden="true" className="text-zinc-300">
+            <span aria-hidden="true" className="text-sage-300">
               /
             </span>
-            <h1 className="font-display text-base font-bold text-zinc-950 whitespace-nowrap">
+            <h1 className="font-display text-base font-bold text-sage-800 whitespace-nowrap">
               Admin Panel
+              <span aria-hidden="true" className="ml-1.5 text-sage-400">
+                ✿
+              </span>
             </h1>
           </div>
 
@@ -128,7 +137,7 @@ export function AdminPage({
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 whitespace-nowrap transition-colors hover:bg-zinc-100 disabled:opacity-60"
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border-2 border-sage-200 bg-white px-4 py-2 text-sm font-bold text-sage-700 whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-50 disabled:opacity-60"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             {loggingOut ? 'Logging out...' : 'Log Out'}
@@ -140,7 +149,7 @@ export function AdminPage({
         <div
           role="tablist"
           aria-label="Admin sections"
-          className="flex flex-wrap gap-1.5 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-xs"
+          className="flex flex-wrap gap-1.5 rounded-[1.5rem] border-2 border-sage-100 bg-white p-1.5 shadow-cute"
         >
           {ADMIN_TABS.map((tab) => {
             const isSelected = activeTab === tab.id;
@@ -151,10 +160,10 @@ export function AdminPage({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-10 cursor-pointer rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`min-h-10 cursor-pointer rounded-full px-4 py-2 text-sm font-bold whitespace-nowrap transition-all duration-200 ${
                   isSelected
-                    ? 'bg-blue-600 text-white'
-                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
+                    ? 'bg-sage-600 text-white shadow-[0_5px_14px_rgba(102,124,85,0.3)]'
+                    : 'text-sage-600 hover:-translate-y-0.5 hover:bg-sage-50 hover:text-sage-800'
                 }`}
               >
                 {tab.label}
@@ -163,7 +172,7 @@ export function AdminPage({
           })}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-8">
+        <div className="mt-6 rounded-[2rem] border-2 border-sage-100 bg-white p-6 shadow-cute sm:p-8">
           {activeTab === 'profile' && (
             <ProfileForm profile={content.profile} onUpdated={onContentUpdated} />
           )}

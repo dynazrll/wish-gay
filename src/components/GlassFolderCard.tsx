@@ -5,7 +5,7 @@ export interface FolderPreviewCard {
   title: string;
   subtitle: string;
   imageUrl?: string;
-  accent?: 'light' | 'blue' | 'slate' | 'cream';
+  accent?: 'light' | 'sage' | 'blush' | 'cream';
   items?: string[];
 }
 
@@ -18,10 +18,10 @@ interface GlassFolderCardProps {
 }
 
 const ACCENT_STYLES: Record<NonNullable<FolderPreviewCard['accent']>, string> = {
-  cream: 'bg-[#FAF3E8] text-zinc-900 border-amber-200/80',
-  light: 'bg-white text-zinc-950 border-zinc-200',
-  blue: 'bg-[#1D64EC] text-white border-blue-400/50',
-  slate: 'bg-[#F4F6FA] text-zinc-950 border-slate-200',
+  cream: 'border-[#e9e0c8] bg-[#faf3e2] text-sage-800',
+  light: 'border-sage-200 bg-white text-sage-800',
+  sage: 'border-sage-500 bg-sage-500 text-white',
+  blush: 'border-blush-200 bg-blush-100 text-sage-800',
 };
 
 export function GlassFolderCard({
@@ -63,7 +63,7 @@ export function GlassFolderCard({
             id: `${uid}-empty-1`,
             title: emptyMessage,
             subtitle: `Add ${label.toLowerCase()} via /admin`,
-            accent: 'slate',
+            accent: 'cream',
           },
           {
             id: `${uid}-empty-2`,
@@ -95,31 +95,35 @@ export function GlassFolderCard({
       </svg>
 
       {/* Main Folder Container */}
-      <div className="relative h-[250px] w-full">
-        {/* 1. Back Folder Layer (top-right notched silhouette matching reference) */}
+      <div
+        className={`relative h-[250px] w-full transition-transform duration-300 ${
+          isOpen ? '-rotate-1' : hovered ? 'rotate-[0.6deg]' : ''
+        }`}
+      >
+        {/* 1. Back Folder Layer */}
         <svg
           aria-hidden="true"
           viewBox="0 0 360 250"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)]"
+          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_18px_30px_rgba(102,124,85,0.24)]"
         >
           <defs>
             <linearGradient id={`gf-back-fill-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#525866" stopOpacity="0.62" />
-              <stop offset="35%" stopColor="#1B1F2B" stopOpacity="0.88" />
-              <stop offset="100%" stopColor="#070A12" stopOpacity="0.96" />
+              <stop offset="0%" stopColor="#dce7d2" stopOpacity="0.96" />
+              <stop offset="45%" stopColor="#c3d4b6" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="#a9be9a" />
             </linearGradient>
             <linearGradient id={`gf-back-rim-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.42)" />
-              <stop offset="50%" stopColor="rgba(255,255,255,0.16)" />
-              <stop offset="100%" stopColor="rgba(255,255,255,0.08)" />
+              <stop offset="0%" stopColor="rgba(255,255,255,0.75)" />
+              <stop offset="55%" stopColor="rgba(255,255,255,0.30)" />
+              <stop offset="100%" stopColor="rgba(81,99,68,0.16)" />
             </linearGradient>
           </defs>
           <path
             d="M 28,248 L 332,248 C 347,248 358,237 358,222 L 358,28 C 358,13 347,2 332,2 L 194,2 C 179,2 170,8 161,20 L 146,38 C 138,48 128,52 114,52 L 28,52 C 13,52 2,63 2,78 L 2,222 C 2,237 13,248 28,248 Z"
             fill={`url(#gf-back-fill-${uid})`}
             stroke={`url(#gf-back-rim-${uid})`}
-            strokeWidth="1.4"
+            strokeWidth="1.6"
           />
         </svg>
 
@@ -140,13 +144,13 @@ export function GlassFolderCard({
             let scale = 0.9 + idx * 0.028;
 
             if (isOpen) {
-              // Image 4: Dramatic high fanned pop-out above the folder
+              // Dramatic high fanned pop-out above the folder
               translateY = -108 + idx * 24;
               translateX = offsetFromMid * 10;
               rotate = -6 + idx * 4.2;
               scale = 0.96 + idx * 0.022;
             } else if (hovered) {
-              // Image 2 & Image 3: Smooth hover lift & subtle fan peeking out
+              // Smooth hover lift & subtle fan peeking out
               translateY = -24 + idx * 11;
               translateX = offsetFromMid * 4;
               rotate = -2.2 + idx * 1.6;
@@ -154,7 +158,6 @@ export function GlassFolderCard({
             }
 
             const accentClass = ACCENT_STYLES[card.accent ?? 'light'];
-            const isDarkEmpty = cards.length === 0;
 
             return (
               <div
@@ -164,16 +167,12 @@ export function GlassFolderCard({
                   zIndex: idx + 1,
                   transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
-                className={`absolute inset-x-0 top-0 h-[156px] overflow-hidden rounded-xl border shadow-[0_12px_28px_rgba(0,0,0,0.42)] transition-[transform,filter] duration-500 will-change-transform ${
-                  isDarkEmpty
-                    ? 'border-white/15 bg-[#161B29] text-zinc-200'
-                    : accentClass
-                } ${
+                className={`absolute inset-x-0 top-0 h-[156px] overflow-hidden rounded-2xl border-2 shadow-[0_10px_20px_rgba(102,124,85,0.20)] transition-[transform,filter] duration-500 will-change-transform ${accentClass} ${
                   isOpen || hovered
                     ? 'brightness-100'
                     : depthFromFront === 0
-                      ? 'brightness-75'
-                      : 'brightness-60'
+                      ? 'brightness-95'
+                      : 'brightness-90'
                 }`}
               >
                 {card.imageUrl ? (
@@ -187,16 +186,10 @@ export function GlassFolderCard({
                   <div className="flex h-full flex-col justify-between p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="truncate font-display text-sm font-bold">
-                          {card.title}
-                        </p>
+                        <p className="truncate font-display text-sm font-bold">{card.title}</p>
                         <p
-                          className={`mt-0.5 truncate text-[11px] ${
-                            card.accent === 'blue'
-                              ? 'text-blue-100'
-                              : isDarkEmpty
-                                ? 'text-zinc-400'
-                                : 'text-zinc-500'
+                          className={`mt-0.5 truncate text-[11px] font-semibold ${
+                            card.accent === 'sage' ? 'text-sage-100' : 'text-sage-500'
                           }`}
                         >
                           {card.subtitle}
@@ -205,11 +198,7 @@ export function GlassFolderCard({
                       <span
                         aria-hidden="true"
                         className={`h-2 w-2 shrink-0 rounded-full ${
-                          card.accent === 'blue'
-                            ? 'bg-white/70'
-                            : isDarkEmpty
-                              ? 'bg-blue-400/50'
-                              : 'bg-blue-600/80'
+                          card.accent === 'sage' ? 'bg-white/80' : 'bg-sage-500/80'
                         }`}
                       />
                     </div>
@@ -219,10 +208,10 @@ export function GlassFolderCard({
                         {card.items.map((tech) => (
                           <span
                             key={tech}
-                            className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-medium ${
-                              card.accent === 'blue'
-                                ? 'bg-white/15 text-white'
-                                : 'bg-zinc-900/8 text-zinc-800'
+                            className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                              card.accent === 'sage'
+                                ? 'bg-white/20 text-white'
+                                : 'bg-sage-500/10 text-sage-700'
                             }`}
                           >
                             {tech}
@@ -230,7 +219,7 @@ export function GlassFolderCard({
                         ))}
                       </div>
                     ) : (
-                      <div className="space-y-1.5 opacity-35">
+                      <div className="space-y-1.5 opacity-25">
                         <div className="h-1.5 w-4/5 rounded-full bg-current" />
                         <div className="h-1.5 w-3/5 rounded-full bg-current" />
                       </div>
@@ -242,7 +231,7 @@ export function GlassFolderCard({
           })}
         </div>
 
-        {/* 3. Front Translucent Frosted Glass Pocket (top-left notched silhouette matching reference) */}
+        {/* 3. Front Translucent Frosted Pocket */}
         <div
           onClick={() => {
             setIsOpen((prev) => !prev);
@@ -257,10 +246,10 @@ export function GlassFolderCard({
             transformOrigin: 'bottom center',
             transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="absolute inset-x-0 bottom-0 z-20 h-[182px] cursor-pointer bg-gradient-to-b from-white/[0.11] via-[#0B0F1A]/68 to-[#05070E]/92 backdrop-blur-[6px] transition-transform duration-500"
+          className="absolute inset-x-0 bottom-0 z-20 h-[182px] cursor-pointer bg-gradient-to-b from-white/65 via-[#eaf0e3]/78 to-[#d3e0c8]/92 backdrop-blur-[6px] transition-transform duration-500"
         />
 
-        {/* Crisp glass rim outline matching front notched silhouette */}
+        {/* Crisp rim outline matching front notched silhouette */}
         <svg
           aria-hidden="true"
           viewBox="0 0 360 182"
@@ -279,18 +268,23 @@ export function GlassFolderCard({
           <path
             d="M 2,20 C 2,7 12,2 30,2 L 108,2 C 128,2 138,6 149,16 L 164,30 C 173,37 183,39 201,39 L 330,39 C 349,39 358,46 358,59 L 358,162 C 358,175 347,180 330,180 L 30,180 C 12,180 2,175 2,162 Z"
             fill="none"
-            stroke="rgba(255,255,255,0.28)"
-            strokeWidth="1.35"
+            stroke="rgba(102,124,85,0.38)"
+            strokeWidth="1.6"
           />
         </svg>
 
         {/* 4. Bottom HUD overlay (count + label + ••• context trigger) */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-5">
           <div>
-            <p className="font-display text-3xl leading-none font-bold tracking-tight text-white tabular-nums">
+            <p className="font-display text-3xl leading-none font-bold tracking-tight text-sage-800 tabular-nums">
               {count}
             </p>
-            <p className="mt-1 text-sm font-semibold text-zinc-200">{label}</p>
+            <p className="mt-1 text-sm font-bold text-sage-700">
+              {label}
+              <span aria-hidden="true" className="ml-1 text-sage-500">
+                ♡
+              </span>
+            </p>
           </div>
 
           <div className="pointer-events-auto relative">
@@ -303,16 +297,16 @@ export function GlassFolderCard({
                 setIsOpen(false);
                 onExploreAll();
               }}
-              className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl border bg-[#1B1E28]/85 text-white backdrop-blur-md transition-all duration-200 hover:border-blue-400 hover:bg-[#252A38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+              className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 bg-white/85 text-sage-600 backdrop-blur-md transition-all duration-200 hover:-rotate-6 hover:border-sage-400 hover:bg-white hover:text-sage-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500 ${
                 isOpen
-                  ? 'border-blue-500 ring-2 ring-blue-500/45'
-                  : 'border-white/15'
+                  ? 'border-sage-500 ring-2 ring-sage-400/45'
+                  : 'border-sage-200'
               }`}
             >
               <span className="flex items-center gap-[3px]" aria-hidden="true">
-                <span className="h-[7px] w-[7px] rounded-full border-[1.6px] border-white/90" />
-                <span className="h-[7px] w-[7px] rounded-full border-[1.6px] border-white/90" />
-                <span className="h-[7px] w-[7px] rounded-full border-[1.6px] border-white/90" />
+                <span className="h-[7px] w-[7px] rounded-full border-[1.6px] border-current" />
+                <span className="h-[7px] w-[7px] rounded-full border-[1.6px] border-current" />
+                <span className="h-[7px] w-[7px] rounded-full border-[1.6px] border-current" />
               </span>
             </button>
           </div>

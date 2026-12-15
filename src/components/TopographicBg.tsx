@@ -3,8 +3,10 @@ interface TopographicBgProps {
 }
 
 export function TopographicBg({ tone }: TopographicBgProps) {
-  const strokeMain = tone === 'dark' ? 'rgba(148, 163, 184, 0.10)' : 'rgba(24, 24, 27, 0.08)';
-  const strokeFine = tone === 'dark' ? 'rgba(148, 163, 184, 0.06)' : 'rgba(24, 24, 27, 0.045)';
+  const strokeMain =
+    tone === 'dark' ? 'rgba(215, 225, 204, 0.12)' : 'rgba(81, 99, 68, 0.09)';
+  const strokeFine =
+    tone === 'dark' ? 'rgba(215, 225, 204, 0.07)' : 'rgba(81, 99, 68, 0.05)';
   const patternId = tone === 'dark' ? 'organic-topo-dark' : 'organic-topo-light';
 
   return (

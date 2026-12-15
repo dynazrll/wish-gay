@@ -191,9 +191,9 @@ export function PhotoMontageSection({
       aria-label="Photo moments montage"
       ref={sectionRef}
       style={{ height: `${trackHeightVh}vh` }}
-      className="relative w-full bg-white"
+      className="relative w-full bg-cream"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-white">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-cream">
         <TopographicBg tone="light" />
 
         <div className="relative z-10 h-full w-full">
@@ -209,15 +209,26 @@ export function PhotoMontageSection({
                 opacity: 0,
                 transform: 'translate3d(-50%, -50%, 0) scale(0.2)',
               }}
-              className="pointer-events-none absolute aspect-[4/5] w-[190px] overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 shadow-[0_22px_55px_rgba(15,23,42,0.18)] will-change-transform sm:w-[235px] md:w-[270px]"
+              className="pointer-events-none absolute aspect-[4/5] w-[190px] will-change-transform sm:w-[235px] md:w-[270px]"
             >
-              <img
-                src={card.imageUrl}
-                alt={card.caption}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
+              <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[1.6rem] border-[6px] border-white bg-white shadow-[0_22px_50px_rgba(102,124,85,0.26)]">
+                <span
+                  aria-hidden="true"
+                  className="tape-strip absolute top-2 left-1/2 z-10 h-5 w-16 -translate-x-1/2 -rotate-3 rounded-sm bg-blush-200/85 shadow-sm"
+                />
+                <div className="min-h-0 flex-1 overflow-hidden rounded-[1.05rem] bg-sage-100">
+                  <img
+                    src={card.imageUrl}
+                    alt={card.caption}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <p className="flex h-9 shrink-0 items-center justify-center truncate px-2 text-center font-hand text-lg font-semibold text-sage-700">
+                  {card.caption}
+                </p>
+              </div>
             </div>
           ))}
         </div>

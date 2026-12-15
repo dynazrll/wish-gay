@@ -101,23 +101,20 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
     <section
       id="Home"
       ref={sectionRef}
-      className="relative h-[170vh] w-full bg-[#030712] md:h-[190vh]"
+      className="relative h-[170vh] w-full bg-[#2b3627] md:h-[190vh]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#030712]">
-        {/* Full-bleed twilight mountain & moon scenic backdrop */}
-        <div
-          ref={bgRef}
-          className="absolute inset-0 will-change-transform"
-        >
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#2b3627]">
+        {/* Full-bleed twilight mountain & moon scenic backdrop, tinted sage */}
+        <div ref={bgRef} className="absolute inset-0 will-change-transform">
           <img
             src={sceneUrl}
             alt="Hero scenic backdrop"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center [filter:hue-rotate(-68deg)_saturate(0.62)_brightness(1.08)_contrast(0.94)]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#030712]/35 via-transparent to-[#030712]"
+            className="absolute inset-0 bg-gradient-to-b from-[#2b3627]/45 via-[#4b6144]/10 to-[#fbf9f4]"
           />
         </div>
 
@@ -126,23 +123,31 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
           ref={textRef}
           className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center will-change-transform"
         >
-          <p className="font-display text-4xl leading-[0.95] font-black tracking-tight text-white drop-shadow-[0_12px_36px_rgba(3,7,18,0.78)] sm:text-6xl md:text-7xl lg:text-[92px]">
-            WELCOME TO MY
-            <span className="block">PORTFOLIO</span>
+          <p className="mb-3 font-hand text-3xl font-semibold text-sage-100 drop-shadow-[0_6px_18px_rgba(28,36,26,0.65)] sm:text-4xl">
+            hi there, welcome! ♡
+          </p>
+          <p className="font-display text-5xl leading-[1.02] font-bold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(28,36,26,0.75)] sm:text-7xl md:text-8xl lg:text-[96px]">
+            welcome to my
+            <span className="mt-1 block text-sage-100">
+              little portfolio
+              <span aria-hidden="true" className="ml-2 inline-block animate-wiggle">
+                ✿
+              </span>
+            </span>
           </p>
         </div>
 
-        {/* Foreground bottom horizon fade blending seamlessly into #030712 */}
+        {/* Foreground bottom horizon fade blending seamlessly into the cream About section */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-[#030712] via-[#030712]/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-48 bg-gradient-to-t from-[#fbf9f4] via-[#fbf9f4]/80 to-transparent"
         />
 
-        {/* Scroll-to-dark veil transitioning smoothly into #About */}
+        {/* Scroll-to-light veil transitioning smoothly into #About */}
         <div
           ref={fadeRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 bg-[#030712] opacity-0"
+          className="pointer-events-none absolute inset-0 z-30 bg-[#fbf9f4] opacity-0"
         />
 
         {/* Quiet scroll cue on initial load */}
@@ -150,9 +155,9 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
           ref={hintRef}
           href="#About"
           aria-label="Scroll to About Me"
-          className="absolute bottom-8 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs font-medium tracking-wider text-zinc-200/90 transition-colors hover:text-white"
+          className="absolute bottom-8 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold tracking-wide text-cream backdrop-blur-sm transition-colors hover:bg-white/20"
         >
-          <span>Scroll down</span>
+          <span>scroll down, cutie</span>
           <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
         </a>
       </div>

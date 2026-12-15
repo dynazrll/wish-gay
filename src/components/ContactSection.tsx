@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { getActiveContacts, type ContactPlatform } from '../lib/validation';
 import type { ContactLinks } from '../types/portfolio';
-import { GinghamBg } from './GinghamBg';
+import { PatternBg } from './PatternBg';
 
 interface ContactSectionProps {
   contacts: ContactLinks;
@@ -37,7 +37,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
       id="Contact"
       className="relative overflow-hidden bg-cream pt-10 pb-24 text-sage-900 lg:pt-16 lg:pb-28"
     >
-      <GinghamBg tone="light" />
+      <PatternBg tone="light" variant="stripes" />
 
       <div
         aria-hidden="true"

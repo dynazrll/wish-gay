@@ -2,7 +2,7 @@ import { ArrowLeft, Lock } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { loginAdmin, setupAdminPassword } from '../../lib/api';
 import type { AuthStatus } from '../../types/portfolio';
-import { GinghamBg } from '../GinghamBg';
+import { PatternBg } from '../PatternBg';
 
 interface AdminAuthGateProps {
   authStatus: AuthStatus;
@@ -61,7 +61,7 @@ export function AdminAuthGate({
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-cream px-6 py-12 text-sage-900">
-      <GinghamBg tone="light" />
+      <PatternBg tone="light" variant="dots" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-16 -left-16 h-64 w-72 rotate-12 rounded-[3.5rem] bg-sage-200/55 blur-2xl"

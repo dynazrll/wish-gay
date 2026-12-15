@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { Certificate, GalleryPhoto, Project } from '../types/portfolio';
-import { GinghamBg } from './GinghamBg';
+import { PatternBg } from './PatternBg';
 
 interface PhotoMontageSectionProps {
   gallery: GalleryPhoto[];
@@ -194,7 +194,7 @@ export function PhotoMontageSection({
       className="relative w-full bg-cream"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-cream">
-        <GinghamBg tone="light" />
+        <PatternBg tone="light" variant="scallops" />
 
         <div className="relative z-10 h-full w-full">
           {cards.map((card, idx) => (

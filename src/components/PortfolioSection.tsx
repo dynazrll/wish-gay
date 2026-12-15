@@ -10,7 +10,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Certificate, Project, TechItem } from '../types/portfolio';
 import type { PortfolioTab } from './HeroAbout';
-import { GinghamBg } from './GinghamBg';
+import { PatternBg } from './PatternBg';
 
 interface PortfolioSectionProps {
   activeTab: PortfolioTab;
@@ -169,7 +169,7 @@ export function PortfolioSection({
         className="relative h-[135vh] w-full overflow-x-clip bg-[#dce7d3] md:h-[155vh]"
       >
         <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#dce7d3]">
-          <GinghamBg tone="light" />
+          <PatternBg tone="light" variant="dots" />
 
           <div
             ref={bannerRef}
@@ -197,7 +197,7 @@ export function PortfolioSection({
         id="Portfolio-content"
         className="relative overflow-hidden bg-cream pt-24 pb-24 text-sage-900 lg:pt-28 lg:pb-28"
       >
-        <GinghamBg tone="light" />
+        <PatternBg tone="light" variant="dots" />
 
         {/* Soft pastel shapes */}
         <div
@@ -212,7 +212,7 @@ export function PortfolioSection({
         <div className="relative z-10 mx-auto max-w-6xl px-6">
           <div className="text-center">
             <p className="font-hand text-2xl font-semibold text-sage-500">
-              my little collection
+              my collection
             </p>
             <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl">
               Portfolio

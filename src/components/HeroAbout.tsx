@@ -2,7 +2,7 @@ import { Code2, GraduationCap, Layers } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { Certificate, Profile, Project, TechItem } from '../types/portfolio';
 import { type FolderPreviewCard, GlassFolderCard } from './GlassFolderCard';
-import { GinghamBg } from './GinghamBg';
+import { PatternBg } from './PatternBg';
 
 export type PortfolioTab = 'projects' | 'certificates' | 'stack';
 
@@ -98,7 +98,7 @@ export function HeroAbout({
       id="About"
       className="relative overflow-hidden bg-cream pt-24 pb-24 text-sage-900 lg:pt-28 lg:pb-32"
     >
-      <GinghamBg tone="light" />
+      <PatternBg tone="light" variant="gingham" />
 
       {/* Soft pastel shapes for a dreamy backdrop */}
       <div
@@ -113,8 +113,7 @@ export function HeroAbout({
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Centered Section Title */}
         <div className="mb-14 text-center lg:mb-20">
-          <p className="font-hand text-2xl font-semibold text-sage-500">a little about me</p>
-          <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl lg:text-6xl">
+          <h2 className="font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl lg:text-6xl">
             About Me
           </h2>
         </div>
@@ -124,7 +123,7 @@ export function HeroAbout({
           {/* Left Column: hi, im + Large Name + CTA */}
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-4">
             <span className="font-hand text-5xl leading-none font-semibold text-sage-500 sm:text-6xl lg:text-[58px]">
-              hi, i&apos;m
+              Hi, I&apos;m
             </span>
             <h1 className="mt-2 font-display text-4xl leading-[1.06] font-bold tracking-tight text-sage-800 [text-wrap:balance] sm:text-5xl lg:text-[56px]">
               {profile.name}

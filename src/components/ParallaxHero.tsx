@@ -125,7 +125,7 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
         >
           <p className="font-display text-5xl leading-[1.02] font-bold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(28,36,26,0.75)] sm:text-7xl md:text-8xl lg:text-[96px]">
             welcome to my
-            <span className="mt-1 block text-sage-100">little portfolio</span>
+            <span className="mt-1 block text-sage-100">portfolio</span>
           </p>
         </div>
 

@@ -1,8 +1,9 @@
-import { Code2, GraduationCap, Layers } from 'lucide-react';
+import { ArrowRight, Code2, GraduationCap, Layers, Sparkles, Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { Certificate, Profile, Project, TechItem } from '../types/portfolio';
 import { type FolderPreviewCard, GlassFolderCard } from './GlassFolderCard';
 import { PatternBg } from './PatternBg';
+import { PersonalInfoCards } from './PersonalInfoCards';
 
 export type PortfolioTab = 'projects' | 'certificates' | 'stack';
 
@@ -110,12 +111,47 @@ export function HeroAbout({
         className="pointer-events-none absolute top-1/3 -right-24 h-72 w-80 -rotate-12 rounded-[4rem] bg-blush-100/75 blur-2xl"
       />
 
+      {/* Floating doodles for a scrapbook feel */}
+      <Star
+        aria-hidden="true"
+        className="animate-floaty-slow pointer-events-none absolute top-32 right-[9%] hidden h-9 w-9 text-sage-300/80 lg:block"
+      />
+      <Sparkles
+        aria-hidden="true"
+        className="animate-twinkle pointer-events-none absolute top-1/2 left-[4%] hidden h-8 w-8 text-blush-300 lg:block"
+      />
+      <Star
+        aria-hidden="true"
+        className="animate-floaty pointer-events-none absolute bottom-24 left-[12%] hidden h-5 w-5 text-butter lg:block"
+        style={{ animationDelay: '1.4s' }}
+      />
+
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Centered Section Title */}
-        <div className="mb-14 text-center lg:mb-20">
-          <h2 className="font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl lg:text-6xl">
+        <div className="relative mb-14 text-center lg:mb-20">
+          <span className="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-dashed border-sage-300 bg-white/75 px-4 py-1.5 font-hand text-xl font-semibold text-sage-600 shadow-[0_4px_14px_rgba(102,124,85,0.08)]">
+            <Sparkles className="h-4 w-4 text-sage-500" aria-hidden="true" />
+            hello there
+          </span>
+          <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl lg:text-6xl">
             About Me
           </h2>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 180 14"
+            className="mx-auto mt-1 h-4 w-44 text-blush-300"
+          >
+            <path
+              d="M3 9 C 24 2, 40 2, 60 9 S 96 16, 118 9 S 152 2, 177 9"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3.4"
+              strokeLinecap="round"
+            />
+          </svg>
+          <p className="mt-2 font-hand text-2xl leading-none text-sage-500">
+            a little peek into my world
+          </p>
         </div>
 
         {/* Iconic 3-column composition */}
@@ -132,10 +168,17 @@ export function HeroAbout({
               <button
                 type="button"
                 onClick={() => onSelectPortfolioTab('stack')}
-                className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full bg-sage-600 px-6 py-3 text-sm font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[-1deg] hover:bg-sage-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
+                className="group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full bg-sage-600 px-6 py-3 text-sm font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[-1deg] hover:bg-sage-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
               >
-                <Layers className="h-4 w-4" aria-hidden="true" />
-                View My Skills
+                <Layers
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12"
+                  aria-hidden="true"
+                />
+                Explore My Skills
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>
@@ -143,6 +186,15 @@ export function HeroAbout({
           {/* Center Column: Scrapbook-style portrait */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-4">
             <div className="relative flex h-[400px] w-full max-w-[340px] items-center justify-center sm:h-[460px]">
+              <Sparkles
+                aria-hidden="true"
+                className="animate-twinkle absolute top-10 -left-1 z-20 h-6 w-6 text-blush-300"
+              />
+              <Star
+                aria-hidden="true"
+                className="animate-floaty absolute top-28 -right-2 z-20 h-4 w-4 text-butter"
+                style={{ animationDelay: '0.8s' }}
+              />
               <div
                 aria-hidden="true"
                 className="absolute inset-x-5 top-8 bottom-4 rotate-[-4deg] rounded-[2.6rem] bg-sage-200/80"
@@ -177,6 +229,15 @@ export function HeroAbout({
                   )}
                 </div>
               </div>
+              <div
+                aria-hidden="true"
+                className="absolute -right-1 bottom-1 z-30 rotate-[-7deg] rounded-2xl border-2 border-white bg-butter px-3 py-1.5 shadow-cute transition-transform duration-300 hover:rotate-0 hover:scale-105"
+              >
+                <p className="flex items-center gap-1.5 font-display text-[11px] font-bold text-sage-800">
+                  <Star className="h-3.5 w-3.5 fill-sage-600 text-sage-600" />
+                  made with care
+                </p>
+              </div>
             </div>
           </div>
 
@@ -192,14 +253,28 @@ export function HeroAbout({
               <button
                 type="button"
                 onClick={() => onSelectPortfolioTab('projects')}
-                className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border-2 border-sage-300 bg-white px-6 py-3 text-sm font-bold text-sage-700 whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[1deg] hover:border-sage-400 hover:bg-sage-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
+                className="group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border-2 border-sage-300 bg-white px-6 py-3 text-sm font-bold text-sage-700 whitespace-nowrap shadow-[0_6px_18px_rgba(102,124,85,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[1deg] hover:border-sage-400 hover:bg-sage-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500"
               >
-                <Code2 className="h-4 w-4" aria-hidden="true" />
-                View Projects
+                <Code2
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-6"
+                  aria-hidden="true"
+                />
+                Discover My Work
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>
         </div>
+
+        <PersonalInfoCards
+          profile={profile}
+          techStack={techStack}
+          projects={projects}
+          certificates={certificates}
+        />
 
         {/* Education Timeline & Tech Stack Summary Strip */}
         <div className="mt-24 grid grid-cols-1 gap-12 border-t-2 border-dashed border-sage-200 pt-16 lg:grid-cols-12 lg:gap-10">
@@ -240,7 +315,8 @@ export function HeroAbout({
                 {techStack.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border-2 border-sage-100 bg-white/85 px-4 py-3 shadow-[0_4px_14px_rgba(102,124,85,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-300 hover:bg-white"
+                    title={`${item.name} · ${item.category}`}
+                    className="flex items-center justify-between gap-2 rounded-2xl border-2 border-sage-100 bg-white/85 px-4 py-3 shadow-[0_4px_14px_rgba(102,124,85,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1 hover:border-sage-300 hover:bg-white"
                   >
                     <span className="truncate font-display text-sm font-semibold text-sage-800">
                       {item.name}

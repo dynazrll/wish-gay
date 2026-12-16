@@ -1,4 +1,5 @@
 import type {
+  AboutFact,
   AuthStatus,
   Certificate,
   ContactLinks,
@@ -66,6 +67,31 @@ export function saveProfile(profile: Profile): Promise<PortfolioContent> {
   return requestJson<PortfolioContent>('/api/admin/profile', {
     method: 'PUT',
     body: JSON.stringify(profile),
+  });
+}
+
+export function createAboutFact(
+  data: Omit<AboutFact, 'id'>
+): Promise<{ fact: AboutFact; content: PortfolioContent }> {
+  return requestJson('/api/admin/about-facts', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+export function updateAboutFact(
+  id: string,
+  data: Omit<AboutFact, 'id'>
+): Promise<PortfolioContent> {
+  return requestJson(`/api/admin/about-facts/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+}
+
+export function deleteAboutFact(id: string): Promise<PortfolioContent> {
+  return requestJson(`/api/admin/about-facts/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
   });
 }
 

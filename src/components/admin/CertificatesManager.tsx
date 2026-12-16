@@ -296,7 +296,7 @@ export function CertificatesManager({
 
       {certificates.length === 0 ? (
         <p className="rounded-2xl border-2 border-sage-100 bg-white px-6 py-8 text-center text-sm text-sage-500">
-          No certificates added yet. The public Certificates tab will display &ldquo;Certificates coming soon&rdquo;.
+          No certificates added yet. The public Certificates tab will display &ldquo;No certificates published yet&rdquo;.
         </p>
       ) : (
         <ul className="divide-y divide-sage-100 rounded-2xl border-2 border-sage-100 bg-white">

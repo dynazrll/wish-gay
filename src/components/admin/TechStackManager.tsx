@@ -88,8 +88,8 @@ export function TechStackManager({ techStack, onUpdated }: TechStackManagerProps
       setStatus({
         type: 'success',
         text: nextValue
-          ? `${item.name} pinned to My Skill folder.`
-          : `${item.name} removed from My Skill folder.`,
+          ? `${item.name} pinned to Skills folder.`
+          : `${item.name} removed from Skills folder.`,
       });
     } catch (err) {
       setStatus({
@@ -119,7 +119,7 @@ export function TechStackManager({ techStack, onUpdated }: TechStackManagerProps
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-xl font-bold text-sage-900">My Skill</h2>
+        <h2 className="font-display text-xl font-bold text-sage-900">Skills</h2>
         <p className="mt-1 text-sm text-sage-600">
           Add, rename, or remove skills and categories shown on your site.
         </p>
@@ -193,7 +193,7 @@ export function TechStackManager({ techStack, onUpdated }: TechStackManagerProps
             onChange={(e) => setShowInFolder(e.target.checked)}
             className="h-4 w-4 rounded border-sage-200 text-sage-600 focus:ring-sage-400"
           />
-          <span>Show in My Skill folder preview (others viewable via the &ldquo;...&rdquo; button)</span>
+          <span>Show in Skills folder preview (others viewable via the &ldquo;...&rdquo; button)</span>
         </label>
       </form>
 

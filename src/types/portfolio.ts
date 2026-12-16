@@ -7,6 +7,20 @@ export interface Profile {
   heroImageUrl: string;
 }
 
+export type AboutFactIcon = 'education' | 'code' | 'lightbulb' | 'sparkles';
+
+export type AboutFactAccent = 'sage' | 'blush' | 'butter' | 'light';
+
+export interface AboutFact {
+  id: string;
+  label: string;
+  headline: string;
+  detail: string;
+  tags: string[];
+  icon: AboutFactIcon;
+  accent: AboutFactAccent;
+}
+
 export interface TechItem {
   id: string;
   name: string;
@@ -53,6 +67,7 @@ export interface ContactLinks {
 
 export interface PortfolioContent {
   profile: Profile;
+  aboutFacts: AboutFact[];
   techStack: TechItem[];
   projects: Project[];
   certificates: Certificate[];

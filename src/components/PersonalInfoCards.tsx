@@ -6,30 +6,22 @@ import {
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Certificate, Profile, Project, TechItem } from '../types/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import type { AboutFact } from '../types/portfolio';
 
 interface PersonalInfoCardsProps {
-  profile: Profile;
-  techStack: TechItem[];
-  projects: Project[];
-  certificates: Certificate[];
+  facts: AboutFact[];
 }
 
-type CardAccent = 'sage' | 'blush' | 'butter' | 'light';
-
-interface PersonalFactCard {
-  id: string;
-  icon: LucideIcon;
-  label: string;
-  headline: string;
-  detail: string;
-  tags: string[];
-  accent: CardAccent;
-}
+const FACT_ICONS: Record<AboutFact['icon'], LucideIcon> = {
+  education: GraduationCap,
+  code: Code2,
+  lightbulb: Lightbulb,
+  sparkles: Sparkles,
+};
 
 const ACCENT_STYLES: Record<
-  CardAccent,
+  AboutFact['accent'],
   { card: string; icon: string; chip: string; ring: string }
 > = {
   sage: {
@@ -39,42 +31,26 @@ const ACCENT_STYLES: Record<
     ring: 'ring-sage-300/60',
   },
   blush: {
-    card: 'border-blush-200 bg-blush-100/70 hover:border-blush-300',
+    card: 'border-blush-200 bg-blush-100/85 hover:border-blush-300',
     icon: 'bg-blush-300 text-sage-900',
     chip: 'bg-blush-200/80 text-sage-800',
     ring: 'ring-blush-300/60',
   },
   butter: {
-    card: 'border-[#ecdfb8] bg-butter/65 hover:border-[#dcc88e]',
+    card: 'border-[#ecdfb8] bg-butter/80 hover:border-[#dcc88e]',
     icon: 'bg-butter text-sage-800',
     chip: 'bg-butter/90 text-sage-800',
     ring: 'ring-[#e3d29f]/70',
   },
   light: {
-    card: 'border-sage-200 bg-white/90 hover:border-sage-400',
+    card: 'border-sage-200 bg-white hover:border-sage-400',
     icon: 'bg-sage-100 text-sage-600',
     chip: 'bg-sage-100 text-sage-600',
     ring: 'ring-sage-200/70',
   },
 };
 
-function joinWithAnd(items: string[]): string {
-  if (items.length === 0) return '';
-  if (items.length === 1) return items[0];
-  if (items.length === 2) return `${items[0]} and ${items[1]}`;
-  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
-}
-
-function pluralize(count: number, singular: string, plural: string): string {
-  return count === 1 ? singular : plural;
-}
-
-export function PersonalInfoCards({
-  profile,
-  techStack,
-  projects,
-  certificates,
-}: PersonalInfoCardsProps) {
+export function PersonalInfoCards({ facts }: PersonalInfoCardsProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -102,65 +78,9 @@ export function PersonalInfoCards({
     return () => observer.disconnect();
   }, []);
 
-  const cards = useMemo<PersonalFactCard[]>(() => {
-    const schoolParts = profile.school
-      .split(',')
-      .map((part) => part.trim())
-      .filter(Boolean);
-    const schoolName =
-      schoolParts.length > 1 ? schoolParts[schoolParts.length - 1] : profile.school.trim();
-    const schoolProgram = schoolParts.length > 1 ? schoolParts.slice(0, -1).join(', ') : '';
-
-    const categories = Array.from(
-      new Set(techStack.map((item) => item.category?.trim()).filter(Boolean))
-    );
-    const skillNames = techStack.map((item) => item.name).filter(Boolean);
-    const exploring = skillNames.slice(-3);
-
-    return [
-      {
-        id: 'education',
-        icon: GraduationCap,
-        label: 'Education',
-        headline: schoolName || 'Always studying',
-        detail: schoolProgram
-          ? `Currently working through ${schoolProgram}.`
-          : `${profile.role} in progress, one project at a time.`,
-        tags: schoolParts.slice(0, 2),
-        accent: 'sage',
-      },
-      {
-        id: 'interests',
-        icon: Code2,
-        label: 'Interests',
-        headline: categories.length > 0 ? categories.slice(0, 3).join(' · ') : 'Building for the web',
-        detail:
-          'I enjoy turning small ideas into playful, useful things, and picking up whatever tool the next idea needs.',
-        tags: skillNames.slice(0, 4),
-        accent: 'blush',
-      },
-      {
-        id: 'exploring',
-        icon: Lightbulb,
-        label: 'Exploring',
-        headline: exploring[0] ? `Currently exploring ${exploring[0]}` : 'Exploring new ideas',
-        detail: exploring.length
-          ? `Lately I have been tinkering with ${joinWithAnd(exploring)} and seeing what sticks.`
-          : 'Always poking at something new in my spare time.',
-        tags: exploring,
-        accent: 'butter',
-      },
-      {
-        id: 'creativity',
-        icon: Sparkles,
-        label: 'Creativity',
-        headline: 'Designing little moments',
-        detail: `${projects.length} ${pluralize(projects.length, 'project', 'projects')} and ${certificates.length} ${pluralize(certificates.length, 'certificate', 'certificates')} so far, each one a chance to make something feel a little more human.`,
-        tags: ['UI details', 'Playful ideas', 'Clean code'],
-        accent: 'light',
-      },
-    ];
-  }, [profile, techStack, projects, certificates]);
+  if (facts.length === 0) {
+    return null;
+  }
 
   return (
     <div ref={rootRef} className="relative mt-20 lg:mt-24">
@@ -171,11 +91,11 @@ export function PersonalInfoCards({
               id="personal-facts-title"
               className="font-display text-2xl font-bold tracking-tight text-sage-800 sm:text-3xl"
             >
-              A few things about me
+              Professional Overview
             </h3>
             <Sparkles
               aria-hidden="true"
-              className="h-5 w-5 shrink-0 text-blush-300 animate-twinkle"
+              className="animate-twinkle h-5 w-5 shrink-0 text-blush-300"
             />
           </div>
           <svg
@@ -191,14 +111,14 @@ export function PersonalInfoCards({
               strokeLinecap="round"
             />
           </svg>
-          <p className="mt-1 font-hand text-2xl leading-none text-sage-500">
-            little notes from my corner of the internet
+          <p className="mt-2 text-sm font-medium text-sage-600">
+            An overview of my background, interests, and current focus.
           </p>
         </div>
 
         <span className="inline-flex -rotate-1 items-center gap-2 rounded-full border-2 border-dashed border-sage-300 bg-white/70 px-4 py-1.5 text-xs font-bold text-sage-600 shadow-[0_4px_12px_rgba(102,124,85,0.08)]">
           <Sparkles className="h-3.5 w-3.5 text-sage-500" aria-hidden="true" />
-          tap a card to peek
+          Select a card to view details
         </span>
       </div>
 
@@ -207,16 +127,16 @@ export function PersonalInfoCards({
         aria-labelledby="personal-facts-title"
         className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2"
       >
-        {cards.map((card, index) => {
-          const Icon = card.icon;
-          const accent = ACCENT_STYLES[card.accent];
-          const isOpen = openId === card.id;
-          const showTape = index === 0 || index === cards.length - 1;
+        {facts.map((fact, index) => {
+          const Icon = FACT_ICONS[fact.icon] ?? Sparkles;
+          const accent = ACCENT_STYLES[fact.accent] ?? ACCENT_STYLES.light;
+          const isOpen = openId === fact.id;
+          const showTape = index === 0 || index === facts.length - 1;
 
           return (
             <div
               role="listitem"
-              key={card.id}
+              key={fact.id}
               style={{ transitionDelay: revealed ? `${index * 90}ms` : '0ms' }}
               className={`transition-all duration-500 ease-out ${
                 revealed ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
@@ -225,7 +145,7 @@ export function PersonalInfoCards({
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => setOpenId((current) => (current === card.id ? null : card.id))}
+                onClick={() => setOpenId((current) => (current === fact.id ? null : fact.id))}
                 className={`group relative flex w-full flex-col overflow-hidden rounded-[1.75rem] border-2 p-5 text-left shadow-[0_6px_20px_rgba(102,124,85,0.08)] transition-all duration-300 hover:-translate-y-1 hover:-rotate-[0.5deg] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500 sm:p-6 ${
                   accent.card
                 } ${isOpen ? `shadow-cute-lg ring-2 ${accent.ring}` : ''}`}
@@ -262,10 +182,10 @@ export function PersonalInfoCards({
                 </div>
 
                 <p className="mt-4 text-[11px] font-bold tracking-[0.16em] text-sage-500 uppercase">
-                  {card.label}
+                  {fact.label}
                 </p>
                 <p className="mt-1 font-display text-lg leading-snug font-bold text-sage-800">
-                  {card.headline}
+                  {fact.headline}
                 </p>
 
                 <div
@@ -275,10 +195,10 @@ export function PersonalInfoCards({
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-sm leading-relaxed text-sage-600">{card.detail}</p>
-                    {card.tags.length > 0 && (
+                    <p className="text-sm leading-relaxed text-sage-600">{fact.detail}</p>
+                    {fact.tags.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1.5">
-                        {card.tags.map((tag) => (
+                        {fact.tags.map((tag) => (
                           <span
                             key={tag}
                             className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${accent.chip}`}

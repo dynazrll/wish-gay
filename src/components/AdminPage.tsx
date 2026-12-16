@@ -2,6 +2,7 @@ import { ArrowLeft, LogOut } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { fetchAuthStatus, logoutAdmin } from '../lib/api';
 import type { AuthStatus, PortfolioContent } from '../types/portfolio';
+import { AboutFactsManager } from './admin/AboutFactsManager';
 import { AdminAuthGate } from './admin/AdminAuthGate';
 import { CertificatesManager } from './admin/CertificatesManager';
 import { ContactsForm } from './admin/ContactsForm';
@@ -16,11 +17,19 @@ interface AdminPageProps {
   onBackToSite: () => void;
 }
 
-type AdminTab = 'profile' | 'stack' | 'projects' | 'certificates' | 'gallery' | 'contacts';
+type AdminTab =
+  | 'profile'
+  | 'about'
+  | 'stack'
+  | 'projects'
+  | 'certificates'
+  | 'gallery'
+  | 'contacts';
 
 const ADMIN_TABS: Array<{ id: AdminTab; label: string }> = [
   { id: 'profile', label: 'Profile' },
-  { id: 'stack', label: 'My Skill' },
+  { id: 'about', label: 'About Cards' },
+  { id: 'stack', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'certificates', label: 'Certificates' },
   { id: 'gallery', label: 'Photo Montage' },
@@ -166,6 +175,9 @@ export function AdminPage({
         <div className="mt-6 rounded-[2rem] border-2 border-sage-100 bg-white p-6 shadow-cute sm:p-8">
           {activeTab === 'profile' && (
             <ProfileForm profile={content.profile} onUpdated={onContentUpdated} />
+          )}
+          {activeTab === 'about' && (
+            <AboutFactsManager aboutFacts={content.aboutFacts} onUpdated={onContentUpdated} />
           )}
           {activeTab === 'stack' && (
             <TechStackManager techStack={content.techStack} onUpdated={onContentUpdated} />

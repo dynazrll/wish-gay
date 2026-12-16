@@ -175,8 +175,8 @@ export function PortfolioSection({
             ref={bannerRef}
             className="relative z-10 select-none px-6 text-center will-change-transform"
           >
-            <p className="mb-2 font-hand text-3xl font-semibold text-sage-600">
-              scroll for my work
+            <p className="mb-2 text-xs font-bold tracking-[0.28em] text-sage-600 uppercase">
+              Selected work
             </p>
             <span className="block font-display text-[clamp(2.75rem,9.5vw,8.5rem)] leading-none font-bold tracking-tight text-sage-700">
               portfolio
@@ -211,8 +211,8 @@ export function PortfolioSection({
 
         <div className="relative z-10 mx-auto max-w-6xl px-6">
           <div className="text-center">
-            <p className="font-hand text-2xl font-semibold text-sage-500">
-              my collection
+            <p className="text-xs font-bold tracking-[0.28em] text-sage-500 uppercase">
+              Projects · Certificates · Skills
             </p>
             <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl">
               Portfolio
@@ -266,7 +266,7 @@ export function PortfolioSection({
                 }`}
               >
                 <Layers className="h-4 w-4" aria-hidden="true" />
-                <span>My Skill</span>
+                <span>Skills</span>
               </button>
             </div>
           </div>
@@ -277,7 +277,7 @@ export function PortfolioSection({
               {projects.length === 0 ? (
                 <div className="mx-auto max-w-xl rounded-[2rem] border-2 border-dashed border-sage-200 bg-white/85 px-8 py-14 text-center shadow-cute">
                   <p className="font-display text-lg font-bold text-sage-800">
-                    Projects coming soon
+                    No projects published yet
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-sage-600">
                     I am currently building new web projects. Published work will appear here once
@@ -372,7 +372,7 @@ export function PortfolioSection({
               {certificates.length === 0 ? (
                 <div className="mx-auto max-w-xl rounded-[2rem] border-2 border-dashed border-sage-200 bg-white/85 px-8 py-14 text-center shadow-cute">
                   <p className="font-display text-lg font-bold text-sage-800">
-                    Certificates coming soon
+                    No certificates published yet
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-sage-600">
                     Completed courses and certifications will be published here.
@@ -429,7 +429,7 @@ export function PortfolioSection({
 
           {/* Tech Stack Tab Panel */}
           {activeTab === 'stack' && (
-            <div role="tabpanel" aria-label="My Skill" className="mt-12">
+            <div role="tabpanel" aria-label="Skills" className="mt-12">
               {categories.length > 2 && (
                 <div className="mb-8 flex flex-wrap justify-center gap-2">
                   {categories.map((cat) => {
@@ -454,7 +454,9 @@ export function PortfolioSection({
 
               {filteredStack.length === 0 ? (
                 <div className="mx-auto max-w-xl rounded-[2rem] border-2 border-dashed border-sage-200 bg-white/85 px-8 py-14 text-center shadow-cute">
-                  <p className="font-display text-lg font-bold text-sage-800">Skills coming soon</p>
+                  <p className="font-display text-lg font-bold text-sage-800">
+                    No skills listed yet
+                  </p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

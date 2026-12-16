@@ -335,7 +335,7 @@ export function ProjectsManager({ projects, onUpdated }: ProjectsManagerProps) {
 
       {projects.length === 0 ? (
         <p className="rounded-2xl border-2 border-sage-100 bg-white px-6 py-8 text-center text-sm text-sage-500">
-          No projects published yet. The public Portfolio section will display &ldquo;Projects coming soon&rdquo;.
+          No projects published yet. The public Portfolio section will display &ldquo;No projects published yet&rdquo;.
         </p>
       ) : (
         <ul className="divide-y divide-sage-100 rounded-2xl border-2 border-sage-100 bg-white">

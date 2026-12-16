@@ -1,6 +1,6 @@
-import { ArrowRight, Code2, GraduationCap, Layers, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Code2, Layers, Sparkles, Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import type { Certificate, Profile, Project, TechItem } from '../types/portfolio';
+import type { AboutFact, Certificate, Profile, Project, TechItem } from '../types/portfolio';
 import { type FolderPreviewCard, GlassFolderCard } from './GlassFolderCard';
 import { PatternBg } from './PatternBg';
 import { PersonalInfoCards } from './PersonalInfoCards';
@@ -9,6 +9,7 @@ export type PortfolioTab = 'projects' | 'certificates' | 'stack';
 
 interface HeroAboutProps {
   profile: Profile;
+  aboutFacts: AboutFact[];
   techStack: TechItem[];
   projects: Project[];
   certificates: Certificate[];
@@ -33,6 +34,7 @@ const ACCENT_CYCLE: Array<NonNullable<FolderPreviewCard['accent']>> = [
 
 export function HeroAbout({
   profile,
+  aboutFacts,
   techStack,
   projects,
   certificates,
@@ -40,13 +42,6 @@ export function HeroAbout({
 }: HeroAboutProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = Boolean(profile.photoUrl?.trim()) && !imgFailed;
-
-  const schoolHeadline = profile.school.includes(',')
-    ? profile.school.split(',').slice(-1)[0].trim()
-    : profile.school;
-  const schoolProgram = profile.school.includes(',')
-    ? profile.school.split(',').slice(0, -1).join(',').trim()
-    : profile.role;
 
   const projectCards = useMemo<FolderPreviewCard[]>(() => {
     const selected = projects.filter((p) => p.showInFolder);
@@ -101,7 +96,7 @@ export function HeroAbout({
     >
       <PatternBg tone="light" variant="gingham" />
 
-      {/* Soft pastel shapes for a dreamy backdrop */}
+      {/* Soft pastel shapes for a calm backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 -left-20 h-64 w-72 rotate-12 rounded-[3.5rem] bg-sage-200/55 blur-2xl"
@@ -129,9 +124,9 @@ export function HeroAbout({
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Centered Section Title */}
         <div className="relative mb-14 text-center lg:mb-20">
-          <span className="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-dashed border-sage-300 bg-white/75 px-4 py-1.5 font-hand text-xl font-semibold text-sage-600 shadow-[0_4px_14px_rgba(102,124,85,0.08)]">
+          <span className="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-dashed border-sage-300 bg-white/75 px-4 py-1.5 text-xs font-bold tracking-wide text-sage-600 uppercase shadow-[0_4px_14px_rgba(102,124,85,0.08)]">
             <Sparkles className="h-4 w-4 text-sage-500" aria-hidden="true" />
-            hello there
+            Profile
           </span>
           <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl lg:text-6xl">
             About Me
@@ -149,19 +144,19 @@ export function HeroAbout({
               strokeLinecap="round"
             />
           </svg>
-          <p className="mt-2 font-hand text-2xl leading-none text-sage-500">
-            a little peek into my world
+          <p className="mt-2 text-sm font-medium text-sage-600">
+            Background, interests, and current focus.
           </p>
         </div>
 
         {/* Iconic 3-column composition */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          {/* Left Column: hi, im + Large Name + CTA */}
+          {/* Left Column: Introduction label + Name + Skills CTA */}
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-4">
-            <span className="font-hand text-5xl leading-none font-semibold text-sage-500 sm:text-6xl lg:text-[58px]">
-              Hi, I&apos;m
+            <span className="text-xs font-bold tracking-[0.28em] text-sage-500 uppercase">
+              Introduction
             </span>
-            <h1 className="mt-2 font-display text-4xl leading-[1.06] font-bold tracking-tight text-sage-800 [text-wrap:balance] sm:text-5xl lg:text-[56px]">
+            <h1 className="mt-3 font-display text-4xl leading-[1.06] font-bold tracking-tight text-sage-800 [text-wrap:balance] sm:text-5xl lg:text-[56px]">
               {profile.name}
             </h1>
             <div className="mt-8">
@@ -235,19 +230,19 @@ export function HeroAbout({
               >
                 <p className="flex items-center gap-1.5 font-display text-[11px] font-bold text-sage-800">
                   <Star className="h-3.5 w-3.5 fill-sage-600 text-sage-600" />
-                  made with care
+                  Portfolio
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Bio + Education Summary + View Projects CTA */}
+          {/* Right Column: Bio + Education line + Work CTA */}
           <div className="order-3 flex flex-col items-start lg:col-span-4">
             <p className="text-base leading-relaxed font-medium text-sage-700 sm:text-lg">
               {profile.bio}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-sage-600 sm:text-base">
-              {profile.role} · {profile.school}
+              {profile.role}
             </p>
             <div className="mt-8">
               <button
@@ -269,66 +264,42 @@ export function HeroAbout({
           </div>
         </div>
 
-        <PersonalInfoCards
-          profile={profile}
-          techStack={techStack}
-          projects={projects}
-          certificates={certificates}
-        />
+        <PersonalInfoCards facts={aboutFacts} />
 
-        {/* Education Timeline & Tech Stack Summary Strip */}
-        <div className="mt-24 grid grid-cols-1 gap-12 border-t-2 border-dashed border-sage-200 pt-16 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Education Timeline */}
-          <div className="lg:col-span-5">
-            <h3 className="font-display text-xl font-bold text-sage-800">Education</h3>
-            <div className="mt-7 flex items-start gap-4">
-              <div
-                aria-hidden="true"
-                className="flex h-10 w-10 shrink-0 -rotate-6 items-center justify-center rounded-full border-2 border-white bg-sage-500 font-display text-sm font-bold text-white shadow-cute"
-              >
-                1
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 text-base font-bold text-sage-800">
-                  <GraduationCap className="h-4 w-4 shrink-0 text-sage-500" aria-hidden="true" />
-                  <span>{schoolHeadline || profile.school}</span>
+        {/* Core Skills Strip */}
+        <div className="mt-24 border-t-2 border-dashed border-sage-200 pt-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <h3 className="font-display text-2xl font-bold text-sage-800">Core Skills</h3>
+              <p className="mt-1 text-sm text-sage-600">
+                Technologies and tools I use to build web applications.
+              </p>
+            </div>
+            <span className="rounded-full bg-sage-100 px-3 py-1 font-mono text-xs font-semibold text-sage-600 tabular-nums">
+              {techStack.length} {techStack.length === 1 ? 'skill' : 'skills'}
+            </span>
+          </div>
+
+          {techStack.length === 0 ? (
+            <p className="mt-6 text-sm text-sage-600">Skills will be listed here soon.</p>
+          ) : (
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {techStack.map((item) => (
+                <div
+                  key={item.id}
+                  title={`${item.name} · ${item.category}`}
+                  className="flex items-center justify-between gap-2 rounded-2xl border-2 border-sage-100 bg-white/85 px-4 py-3 shadow-[0_4px_14px_rgba(102,124,85,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1 hover:border-sage-300 hover:bg-white"
+                >
+                  <span className="truncate font-display text-sm font-semibold text-sage-800">
+                    {item.name}
+                  </span>
+                  <span className="shrink-0 text-[11px] font-semibold text-sage-500">
+                    {item.category}
+                  </span>
                 </div>
-                <p className="mt-1.5 text-sm font-semibold text-sage-700">{schoolProgram}</p>
-                <p className="mt-1 text-xs text-sage-600">{profile.role}</p>
-              </div>
+              ))}
             </div>
-          </div>
-
-          {/* Right: Core Tech Stack */}
-          <div className="lg:col-span-7">
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-xl font-bold text-sage-800">My Skill</h3>
-              <span className="rounded-full bg-sage-100 px-3 py-1 font-mono text-xs font-semibold text-sage-600 tabular-nums">
-                {techStack.length} {techStack.length === 1 ? 'skill' : 'skills'}
-              </span>
-            </div>
-
-            {techStack.length === 0 ? (
-              <p className="mt-6 text-sm text-sage-600">Skills coming soon</p>
-            ) : (
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {techStack.map((item) => (
-                  <div
-                    key={item.id}
-                    title={`${item.name} · ${item.category}`}
-                    className="flex items-center justify-between gap-2 rounded-2xl border-2 border-sage-100 bg-white/85 px-4 py-3 shadow-[0_4px_14px_rgba(102,124,85,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1 hover:border-sage-300 hover:bg-white"
-                  >
-                    <span className="truncate font-display text-sm font-semibold text-sage-800">
-                      {item.name}
-                    </span>
-                    <span className="shrink-0 text-[11px] font-semibold text-sage-500">
-                      {item.category}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Iconic 3 Interactive Folder Cards */}
@@ -337,21 +308,21 @@ export function HeroAbout({
             count={projects.length}
             label="Projects"
             cards={projectCards}
-            emptyMessage="Projects coming soon"
+            emptyMessage="No projects published yet"
             onExploreAll={() => onSelectPortfolioTab('projects')}
           />
           <GlassFolderCard
             count={certificates.length}
             label="Certificates"
             cards={certificateCards}
-            emptyMessage="Certificates coming soon"
+            emptyMessage="No certificates published yet"
             onExploreAll={() => onSelectPortfolioTab('certificates')}
           />
           <GlassFolderCard
             count={techStack.length}
-            label="My Skill"
+            label="Skills"
             cards={techStackCards}
-            emptyMessage="Skills coming soon"
+            emptyMessage="No skills listed yet"
             onExploreAll={() => onSelectPortfolioTab('stack')}
           />
         </div>

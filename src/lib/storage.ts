@@ -2,28 +2,34 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { neon } from '@neondatabase/serverless';
 import { list, put } from '@vercel/blob';
-import type { PortfolioContent } from '../types/portfolio.js';
+import { createDefaultAboutFacts } from '../lib/aboutFacts.js';
+import type { AboutFact, PortfolioContent, Profile, TechItem } from '../types/portfolio.js';
+
+const DEFAULT_PROFILE: Profile = {
+  name: 'wish gay',
+  role: 'Web Developer',
+  school: 'Diploma Komputeran, Semester 2 (current), Kolej Vokasional Sungai Petani 1',
+  bio: 'Web developer focused on building reliable, well-designed web applications.',
+  photoUrl: '/src/assets/images/hero_developer_portrait_1796561352064.jpg',
+  heroImageUrl: '/src/assets/images/hero_twilight_mountains_1796563364490.jpg',
+};
+
+const DEFAULT_TECH_STACK: TechItem[] = [
+  { id: 'tech-html', name: 'HTML', category: 'Frontend' },
+  { id: 'tech-css', name: 'CSS', category: 'Frontend' },
+  { id: 'tech-js', name: 'JavaScript', category: 'Frontend' },
+  { id: 'tech-php', name: 'PHP', category: 'Backend' },
+  { id: 'tech-java', name: 'Java', category: 'Backend' },
+  { id: 'tech-mysql', name: 'MySQL', category: 'Database' },
+  { id: 'tech-rust', name: 'Rust', category: 'Systems' },
+  { id: 'tech-laravel', name: 'Laravel', category: 'Framework' },
+  { id: 'tech-nextjs', name: 'Next.js', category: 'Framework' },
+];
 
 export const DEFAULT_PORTFOLIO_CONTENT: PortfolioContent = {
-  profile: {
-    name: 'wish gay',
-    role: 'Web Developer',
-    school: 'Diploma Komputeran, Semester 2 (current), Kolej Vokasional Sungai Petani 1',
-    bio: 'I love exploring new technology.',
-    photoUrl: '/src/assets/images/hero_developer_portrait_1796561352064.jpg',
-    heroImageUrl: '/src/assets/images/hero_twilight_mountains_1796563364490.jpg',
-  },
-  techStack: [
-    { id: 'tech-html', name: 'HTML', category: 'Frontend' },
-    { id: 'tech-css', name: 'CSS', category: 'Frontend' },
-    { id: 'tech-js', name: 'JavaScript', category: 'Frontend' },
-    { id: 'tech-php', name: 'PHP', category: 'Backend' },
-    { id: 'tech-java', name: 'Java', category: 'Backend' },
-    { id: 'tech-mysql', name: 'MySQL', category: 'Database' },
-    { id: 'tech-rust', name: 'Rust', category: 'Systems' },
-    { id: 'tech-laravel', name: 'Laravel', category: 'Framework' },
-    { id: 'tech-nextjs', name: 'Next.js', category: 'Framework' },
-  ],
+  profile: DEFAULT_PROFILE,
+  aboutFacts: createDefaultAboutFacts(DEFAULT_PROFILE, DEFAULT_TECH_STACK),
+  techStack: DEFAULT_TECH_STACK,
   projects: [],
   certificates: [],
   gallery: [],
@@ -104,23 +110,59 @@ async function ensurePostgresTable(): Promise<void> {
   pgInitialized = true;
 }
 
+const ABOUT_FACT_ICONS: AboutFact['icon'][] = ['education', 'code', 'lightbulb', 'sparkles'];
+const ABOUT_FACT_ACCENTS: AboutFact['accent'][] = ['sage', 'blush', 'butter', 'light'];
+
+function normalizeAboutFact(raw: unknown, index: number): AboutFact | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const fact = raw as Partial<AboutFact>;
+  const label = typeof fact.label === 'string' ? fact.label : '';
+  const headline = typeof fact.headline === 'string' ? fact.headline : '';
+  if (!label && !headline) return null;
+
+  return {
+    id: typeof fact.id === 'string' && fact.id ? fact.id : `fact-${index}`,
+    label,
+    headline,
+    detail: typeof fact.detail === 'string' ? fact.detail : '',
+    tags: Array.isArray(fact.tags)
+      ? fact.tags.filter((tag): tag is string => typeof tag === 'string')
+      : [],
+    icon: ABOUT_FACT_ICONS.includes(fact.icon as AboutFact['icon'])
+      ? (fact.icon as AboutFact['icon'])
+      : 'sparkles',
+    accent: ABOUT_FACT_ACCENTS.includes(fact.accent as AboutFact['accent'])
+      ? (fact.accent as AboutFact['accent'])
+      : 'light',
+  };
+}
+
 function normalizeLoadedContent(raw: unknown): PortfolioContent {
   if (!raw || typeof raw !== 'object') {
     return structuredClone(DEFAULT_PORTFOLIO_CONTENT);
   }
   const obj = raw as Partial<PortfolioContent>;
+  const profile: Profile = {
+    name: obj.profile?.name ?? DEFAULT_PORTFOLIO_CONTENT.profile.name,
+    role: obj.profile?.role ?? DEFAULT_PORTFOLIO_CONTENT.profile.role,
+    school: obj.profile?.school ?? DEFAULT_PORTFOLIO_CONTENT.profile.school,
+    bio: obj.profile?.bio ?? DEFAULT_PORTFOLIO_CONTENT.profile.bio,
+    photoUrl: obj.profile?.photoUrl ?? DEFAULT_PORTFOLIO_CONTENT.profile.photoUrl,
+    heroImageUrl: obj.profile?.heroImageUrl ?? DEFAULT_PORTFOLIO_CONTENT.profile.heroImageUrl,
+  };
+  const techStack: TechItem[] = Array.isArray(obj.techStack)
+    ? obj.techStack
+    : structuredClone(DEFAULT_PORTFOLIO_CONTENT.techStack);
+  const aboutFacts: AboutFact[] = Array.isArray(obj.aboutFacts)
+    ? obj.aboutFacts
+        .map((fact, index) => normalizeAboutFact(fact, index))
+        .filter((fact): fact is AboutFact => fact !== null)
+    : createDefaultAboutFacts(profile, techStack);
+
   return {
-    profile: {
-      name: obj.profile?.name ?? DEFAULT_PORTFOLIO_CONTENT.profile.name,
-      role: obj.profile?.role ?? DEFAULT_PORTFOLIO_CONTENT.profile.role,
-      school: obj.profile?.school ?? DEFAULT_PORTFOLIO_CONTENT.profile.school,
-      bio: obj.profile?.bio ?? DEFAULT_PORTFOLIO_CONTENT.profile.bio,
-      photoUrl: obj.profile?.photoUrl ?? DEFAULT_PORTFOLIO_CONTENT.profile.photoUrl,
-      heroImageUrl: obj.profile?.heroImageUrl ?? DEFAULT_PORTFOLIO_CONTENT.profile.heroImageUrl,
-    },
-    techStack: Array.isArray(obj.techStack)
-      ? obj.techStack
-      : structuredClone(DEFAULT_PORTFOLIO_CONTENT.techStack),
+    profile,
+    aboutFacts,
+    techStack,
     projects: Array.isArray(obj.projects) ? obj.projects : [],
     certificates: Array.isArray(obj.certificates) ? obj.certificates : [],
     gallery: Array.isArray(obj.gallery) ? obj.gallery : [],

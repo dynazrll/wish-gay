@@ -149,7 +149,7 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
           aria-label="Scroll to About Me"
           className="absolute bottom-8 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold tracking-wide text-cream backdrop-blur-sm transition-colors hover:bg-white/20"
         >
-          <span>scroll down, cutie</span>
+          <span>Scroll to explore</span>
           <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
         </a>
       </div>

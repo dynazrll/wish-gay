@@ -46,7 +46,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-hand text-2xl font-semibold text-sage-500">let&apos;s be friends</p>
+          <p className="font-display text-2xl font-bold text-sage-800">Open to collaboration</p>
           <h2 className="mt-1 font-display text-4xl font-bold tracking-tight text-sage-800 sm:text-5xl">
             Contact Me
           </h2>
@@ -58,7 +58,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
         {activeContacts.length === 0 ? (
           <div className="mx-auto mt-12 max-w-xl rounded-[2rem] border-2 border-dashed border-sage-200 bg-white/85 px-8 py-12 text-center shadow-cute">
             <p className="font-display text-lg font-bold text-sage-800">
-              Contact links coming soon
+              Contact details coming soon
             </p>
             <p className="mt-2 text-sm text-sage-600">
               Social profiles and email details will appear here once published.
@@ -66,7 +66,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
           </div>
         ) : (
           <div className="relative mx-auto mt-12 max-w-xl rounded-[2rem] border-2 border-sage-100 bg-white/90 p-7 shadow-cute-lg sm:p-9">
-            <h3 className="font-display text-lg font-bold text-sage-800">Find Me</h3>
+            <h3 className="font-display text-lg font-bold text-sage-800">Get in touch</h3>
             <ul className="mt-4 divide-y-2 divide-dashed divide-sage-100">
               {activeContacts.map((item) => {
                 const isExternal = item.platform !== 'email';

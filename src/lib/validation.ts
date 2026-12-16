@@ -1,4 +1,5 @@
 import type {
+  AboutFact,
   Certificate,
   ContactLinks,
   GalleryPhoto,
@@ -66,6 +67,36 @@ export function validateProfileInput(input: unknown): ValidationResult<Profile> 
   return {
     ok: true,
     data: { name, role, school, bio, photoUrl, heroImageUrl },
+  };
+}
+
+const ABOUT_FACT_ICONS: AboutFact['icon'][] = ['education', 'code', 'lightbulb', 'sparkles'];
+const ABOUT_FACT_ACCENTS: AboutFact['accent'][] = ['sage', 'blush', 'butter', 'light'];
+
+export function validateAboutFactInput(
+  input: unknown
+): ValidationResult<Omit<AboutFact, 'id'>> {
+  if (!input || typeof input !== 'object') {
+    return { ok: false, error: 'Invalid about card payload.' };
+  }
+  const body = input as Record<string, unknown>;
+  const label = sanitizeText(body.label, 60);
+  const headline = sanitizeText(body.headline, 120);
+  const detail = sanitizeText(body.detail, 600);
+  const tags = parseTechTags(body.tags).slice(0, 6);
+  const icon = ABOUT_FACT_ICONS.includes(body.icon as AboutFact['icon'])
+    ? (body.icon as AboutFact['icon'])
+    : 'sparkles';
+  const accent = ABOUT_FACT_ACCENTS.includes(body.accent as AboutFact['accent'])
+    ? (body.accent as AboutFact['accent'])
+    : 'light';
+
+  if (!label) return { ok: false, error: 'Card label is required.' };
+  if (!headline) return { ok: false, error: 'Card headline is required.' };
+
+  return {
+    ok: true,
+    data: { label, headline, detail, tags, icon, accent },
   };
 }
 

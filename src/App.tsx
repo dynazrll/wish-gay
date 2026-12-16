@@ -101,6 +101,7 @@ export default function App() {
         <ParallaxHero heroImageUrl={content.profile.heroImageUrl} />
         <HeroAbout
           profile={content.profile}
+          aboutFacts={content.aboutFacts}
           techStack={content.techStack}
           projects={content.projects}
           certificates={content.certificates}

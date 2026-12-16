@@ -29,6 +29,7 @@ import {
   saveUploadedImage,
 } from '../lib/uploads.js';
 import {
+  validateAboutFactInput,
   validateCertificateInput,
   validateContactsInput,
   validateGalleryPhotoInput,
@@ -243,6 +244,64 @@ export function createApp(): express.Express {
     } catch (err) {
       console.error('Profile update failed:', err);
       respondServerError(res, err, 'Failed to save profile.');
+    }
+  });
+
+  // Protected: About Cards CRUD
+  app.post('/api/admin/about-facts', checkCsrf, requireAdmin, async (req, res) => {
+    const validated = validateAboutFactInput(req.body);
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    try {
+      const content = await readPortfolioContent();
+      const fact = { id: `fact-${crypto.randomUUID()}`, ...validated.data };
+      content.aboutFacts.push(fact);
+      const saved = await writePortfolioContent(content);
+      res.status(201).json({ fact, content: saved });
+    } catch (err) {
+      console.error('Add about card failed:', err);
+      respondServerError(res, err, 'Failed to add about card.');
+    }
+  });
+
+  app.put('/api/admin/about-facts/:id', checkCsrf, requireAdmin, async (req, res) => {
+    const validated = validateAboutFactInput(req.body);
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    try {
+      const content = await readPortfolioContent();
+      const idx = content.aboutFacts.findIndex((fact) => fact.id === req.params.id);
+      if (idx === -1) {
+        res.status(404).json({ error: 'About card not found.' });
+        return;
+      }
+      content.aboutFacts[idx] = { id: content.aboutFacts[idx].id, ...validated.data };
+      const saved = await writePortfolioContent(content);
+      res.json(saved);
+    } catch (err) {
+      console.error('Update about card failed:', err);
+      respondServerError(res, err, 'Failed to update about card.');
+    }
+  });
+
+  app.delete('/api/admin/about-facts/:id', checkCsrf, requireAdmin, async (req, res) => {
+    try {
+      const content = await readPortfolioContent();
+      const before = content.aboutFacts.length;
+      content.aboutFacts = content.aboutFacts.filter((fact) => fact.id !== req.params.id);
+      if (content.aboutFacts.length === before) {
+        res.status(404).json({ error: 'About card not found.' });
+        return;
+      }
+      const saved = await writePortfolioContent(content);
+      res.json(saved);
+    } catch (err) {
+      console.error('Delete about card failed:', err);
+      respondServerError(res, err, 'Failed to delete about card.');
     }
   });
 

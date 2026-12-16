@@ -6,6 +6,7 @@ import {
   getActiveContacts,
   isSafeExternalUrl,
   isSafeImageUrl,
+  validateAboutFactInput,
   validateCertificateInput,
   validateContactsInput,
   validateProfileInput,
@@ -106,6 +107,26 @@ test('getActiveContacts returns only filled links with safe normalized hrefs', (
     whatsapp: '',
   });
   assert.equal(badEmail.ok, false);
+});
+
+test('validateAboutFactInput requires a label and headline and normalizes tags', () => {
+  const missingLabel = validateAboutFactInput({ headline: 'Kolej Vokasional Sungai Petani 1' });
+  assert.equal(missingLabel.ok, false);
+
+  const valid = validateAboutFactInput({
+    label: 'Education',
+    headline: 'Kolej Vokasional Sungai Petani 1',
+    detail: 'Currently pursuing Diploma Komputeran.',
+    tags: 'Diploma Komputeran, Semester 2',
+    icon: 'education',
+    accent: 'sage',
+  });
+  assert.equal(valid.ok, true);
+  if (valid.ok) {
+    assert.deepEqual(valid.data.tags, ['Diploma Komputeran', 'Semester 2']);
+    assert.equal(valid.data.icon, 'education');
+    assert.equal(valid.data.accent, 'sage');
+  }
 });
 
 test('detectImageExtension verifies real image headers and rejects SVG/text', () => {

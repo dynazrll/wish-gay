@@ -16,7 +16,6 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  const fadeRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -47,11 +46,6 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
         const opacity = Math.max(0, Math.min(1, fadeIn * fadeOut));
         textRef.current.style.transform = `translate3d(0, ${yVh}vh, 0) scale(${scale})`;
         textRef.current.style.opacity = String(opacity);
-      }
-
-      if (fadeRef.current) {
-        const darkOpacity = clamp01((progress - 0.55) / 0.42);
-        fadeRef.current.style.opacity = String(darkOpacity);
       }
 
       if (hintRef.current) {
@@ -104,17 +98,13 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
       className="relative h-[170vh] w-full bg-[#2b3627] md:h-[190vh]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#2b3627]">
-        {/* Full-bleed twilight mountain & moon scenic backdrop, tinted sage */}
+        {/* Full-bleed twilight mountain & moon scenic backdrop, kept in its original colours */}
         <div ref={bgRef} className="absolute inset-0 will-change-transform">
           <img
             src={sceneUrl}
             alt="Hero scenic backdrop"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-center [filter:hue-rotate(-68deg)_saturate(0.62)_brightness(1.08)_contrast(0.94)]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#2b3627]/45 via-[#4b6144]/10 to-[#fbf9f4]"
+            className="h-full w-full object-cover object-center"
           />
         </div>
 
@@ -128,19 +118,6 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
             <span className="mt-1 block text-sage-100">portfolio</span>
           </p>
         </div>
-
-        {/* Foreground bottom horizon fade blending seamlessly into the cream About section */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-48 bg-gradient-to-t from-[#fbf9f4] via-[#fbf9f4]/80 to-transparent"
-        />
-
-        {/* Scroll-to-light veil transitioning smoothly into #About */}
-        <div
-          ref={fadeRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 bg-[#fbf9f4] opacity-0"
-        />
 
         {/* Quiet scroll cue on initial load */}
         <a

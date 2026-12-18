@@ -96,6 +96,12 @@ export function HeroAbout({
     >
       <PatternBg tone="light" variant="gingham" />
 
+      {/* Soft cream fade at the top so the hero image blends in without a hard seam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-cream via-cream/70 to-transparent"
+      />
+
       {/* Soft pastel shapes for a calm backdrop */}
       <div
         aria-hidden="true"

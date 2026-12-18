@@ -108,6 +108,22 @@ export function ParallaxHero({ heroImageUrl }: ParallaxHeroProps) {
           />
         </div>
 
+        {/* Soft blurred fade so the image melts into the cream About section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[32vh] backdrop-blur-[10px]"
+          style={{
+            maskImage:
+              'linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.75) 35%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.75) 35%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-[34vh] bg-gradient-to-t from-[#fbf9f4] via-[#fbf9f4]/70 to-transparent"
+        />
+
         {/* Rising display headline revealed as visitor scrolls */}
         <div
           ref={textRef}
